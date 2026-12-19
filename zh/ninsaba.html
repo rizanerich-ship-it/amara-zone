@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="Ninsaba 是一个开源（MIT）的命令行编程助手：支持任何兼容 OpenAI 的服务商，在你的电脑上、用你自己的 API 密钥运行。一个终端，任意模型。"/>
+<meta content="AMARA.ZONE" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="https://amara.zone/zh/ninsaba.html" property="og:url"/>
+<meta property="og:title" content="Ninsaba — 省 token、不依赖服务商的 coding CLI"/>
+<meta property="og:description" content="Ninsaba 是一个开源（MIT）的命令行编程助手：支持任何兼容 OpenAI 的服务商，在你的电脑上、用你自己的 API 密钥运行。一个终端，任意模型。"/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta name="twitter:title" content="Ninsaba — 省 token、不依赖服务商的 coding CLI"/>
+<meta name="twitter:description" content="Ninsaba 是一个开源（MIT）的命令行编程助手：支持任何兼容 OpenAI 的服务商，在你的电脑上、用你自己的 API 密钥运行。一个终端，任意模型。"/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" name="twitter:image"/>
+<link href="https://amara.zone/ninsaba.html" hreflang="hu" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="en" rel="alternate"/>
+<link href="https://amara.zone/de/ninsaba.html" hreflang="de" rel="alternate"/>
+<link href="https://amara.zone/fr/ninsaba.html" hreflang="fr" rel="alternate"/>
+<link href="https://amara.zone/es/ninsaba.html" hreflang="es" rel="alternate"/>
+<link href="https://amara.zone/it/ninsaba.html" hreflang="it" rel="alternate"/>
+<link href="https://amara.zone/pt/ninsaba.html" hreflang="pt" rel="alternate"/>
+<link href="https://amara.zone/ru/ninsaba.html" hreflang="ru" rel="alternate"/>
+<link href="https://amara.zone/tr/ninsaba.html" hreflang="tr" rel="alternate"/>
+<link href="https://amara.zone/id/ninsaba.html" hreflang="id" rel="alternate"/>
+<link href="https://amara.zone/ja/ninsaba.html" hreflang="ja" rel="alternate"/>
+<link href="https://amara.zone/ko/ninsaba.html" hreflang="ko" rel="alternate"/>
+<link href="https://amara.zone/zh/ninsaba.html" hreflang="zh" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="x-default" rel="alternate"/>
+<link rel="canonical" href="https://amara.zone/zh/ninsaba.html" />
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>Ninsaba — 省 token、不依赖服务商的 coding CLI</title>
+<link href="../styles.css?v=20261108a" rel="stylesheet"/>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b3c65a42-9f71-4806-b575-8bb869f5ebea"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ninsaba",
+  "keywords": "Ninsaba, coding CLI, 命令行编程助手, 兼容 OpenAI 的 API, DeepSeek, Ollama, LM Studio, 开源, MIT",
+  "description": "Ninsaba 是一个开源（MIT）的命令行编程助手：支持任何兼容 OpenAI 的服务商，在你的电脑上、用你自己的 API 密钥运行。一个终端，任意模型。",
+  "url": "https://amara.zone/zh/ninsaba.html",
+  "inLanguage": "zh",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux",
+  "softwareVersion": "0.1.0",
+  "image": "https://amara.zone/assets/ninsaba-hero-v1.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/rizanerich-ship-it/ninsaba",
+  "featureList": [
+    "兼容 OpenAI 的服务商：OpenAI、DeepSeek、Groq、OpenRouter、本地的 Ollama 或 LM Studio",
+    "命令行对话，流式回复",
+    "工具：读、写、改文件；列目录；搜索；运行命令（长命令还可在后台运行）",
+    "权限关卡：ask 模式下每个修改步骤先询问；full 模式下一切不问就运行",
+    "会话日志：用 --continue 继续，用 --resume <id> 恢复",
+    "会话中心（ninsaba sessions）：列表、重命名、回收站、从回收站恢复、搜索、筛选",
+    "记忆：手写的 MEMORY.md，以及会话结束时的自动笔记",
+    "带可见提示的自动重试",
+    "匈牙利语和英语界面",
+    "首个版本适用于 Linux，使用 Python 3"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AMARA.ZONE",
+    "url": "https://amara.zone/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body class="products-page ninsaba-page">
+<header class="site-header products-header">
+<a aria-label="AMARA.ZONE 首页" class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a>
+<nav aria-label="主导航"><a href="index.html#vilag">世界</a><a href="models.html">AI 系统</a><a href="agents.html">助手</a><details class="products-menu active"><summary>产品</summary><ul><li><a href="products.html">E.N.K.I.R.™</a></li><li><a href="ninsaba.html" aria-current="page">Ninsaba</a></li></ul></details><a href="community.html">社区</a><a href="blog.html">日志</a><a href="amara.html">Amara</a><a href="faq.html">常见问题</a></nav>
+<details class="language-menu"><summary aria-label="语言：简体中文" class="language">ZH</summary><ul><li><a href="../ninsaba.html" hreflang="hu" lang="hu">Magyar</a></li><li><a href="../en/ninsaba.html" hreflang="en" lang="en">English</a></li><li><a href="../de/ninsaba.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/ninsaba.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/ninsaba.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/ninsaba.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pt/ninsaba.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../ru/ninsaba.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../tr/ninsaba.html" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="../id/ninsaba.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../ja/ninsaba.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/ninsaba.html" hreflang="ko" lang="ko">한국어</a></li><li><a aria-current="page" href="ninsaba.html" hreflang="zh" lang="zh">简体中文</a></li></ul></details>
+</header>
+    <main>
+      <section class="product-hero">
+        <div
+          class="ninsaba-hero-art"
+          role="img"
+          aria-label="带金色圆形几何的黑曜石标志"
+        ></div>
+        <div class="product-hero-inner container">
+          <div class="product-copy">
+            <p class="eyebrow"><span></span> 第二个产品</p>
+            <h1>Ninsaba</h1>
+            <p class="product-acronym-line">省 token、不依赖服务商的 coding CLI</p>
+            <p class="product-tagline">一个终端，任意模型。</p>
+            <p class="product-lead">
+              服务商由你选择，程序替你省 token。
+            </p>
+            <ul class="product-signals">
+              <li>开源（MIT）</li>
+              <li>不依赖服务商</li>
+              <li>在你自己的电脑上运行</li>
+            </ul>
+            <a class="section-purchase-cta hero-purchase-cta" href="#download">下载与安装</a>
+            <p class="hero-setup-note">首个版本适用于 Linux（Python 3）。首次启动时输入服务商、密钥、地址和模型。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="what-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> 这是什么？</p>
+            <h2 id="what-title">在你自己的电脑上运行的命令行编程助手。</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba 是一个开源（MIT）的命令行编程助手。它不绑定任何单一模型或服务商：首次启动时，你选择它使用哪个兼容 OpenAI 的 API（OpenAI、DeepSeek、Groq、OpenRouter，或本地的 Ollama / LM Studio），并输入密钥、地址和模型名称。程序在你的电脑上、用你自己的 API 密钥运行。
+            </p>
+            <ul class="product-proof-points">
+              <li>任何兼容 OpenAI 的服务商</li>
+              <li>在你自己的电脑上，用你自己的 API 密钥</li>
+              <li>开源，MIT 许可证</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-showcase" aria-labelledby="screen-title">
+        <div class="container">
+          <div class="work-showcase-heading">
+            <div>
+              <p class="eyebrow"><span></span> 启动画面</p>
+              <h2 id="screen-title">启动时是这样。</h2>
+            </div>
+            <p>
+              Ninsaba 在终端里运行。顶栏显示模型、工作目录和权限模式；下面是命令和对话。
+            </p>
+          </div>
+          <figure class="work-showcase-single">
+            <button
+              class="work-showcase-zoom"
+              type="button"
+              data-platform-art="assets/ninsaba-screen-chat-v1.png"
+              data-platform-art-alt="终端窗口里 Ninsaba 的启动画面：标志、版本、模型、工作目录和问候语"
+              aria-label="放大图片"
+            >
+              <img
+                src="assets/ninsaba-screen-chat-v1.png"
+                alt="终端窗口里 Ninsaba 的启动画面：标志、版本、模型、工作目录和问候语"
+              />
+              <span class="work-showcase-zoom-hint" aria-hidden="true">⌕ 放大图片</span>
+            </button>
+            <figcaption>
+              <strong>运行中。</strong>
+              <p>
+                启动画面：标志、版本、模型、工作目录、权限模式和会话 ID。下面是可用的命令和问候语。
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="product-details container" aria-labelledby="features-title">
+        <div>
+          <p class="eyebrow violet"><span></span> 它能做什么？</p>
+          <h2 id="features-title">它在命令行里能做的事。</h2>
+        </div>
+        <div class="details-list">
+          <article>
+            <span>→</span>
+            <h3>命令行对话</h3>
+            <p>流式到达的回复。</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>工具</h3>
+            <p>
+              读、写、改文件；列目录；搜索；运行命令。长命令也可以在后台运行。
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>权限关卡</h3>
+            <p>
+              在 ask 模式下，每个修改步骤先询问（一次 / 本次会话中总是 / 总是 / 否）；在 full 模式下，一切不问就运行。
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>会话日志</h3>
+            <p>
+              每次对话都会保存，可以继续（<code>--continue</code>）或恢复（<code>--resume &lt;id&gt;</code>）。
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>会话中心</h3>
+            <p>
+               <code>ninsaba sessions</code> 命令：列表、重命名、回收站、从回收站恢复、搜索、筛选。
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>记忆</h3>
+            <p>
+              手写的 MEMORY.md，以及会话结束时的自动笔记。
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>错误与延迟</h3>
+            <p>带可见提示的自动重试。</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>匈牙利语和英语界面</h3>
+            <p>跟随你电脑的语言。</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>首个版本</h3>
+            <p>适用于 Linux，使用 Python 3。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="product-overview" aria-labelledby="saving-title">
+        <div class="container product-overview-layout">
+          <div>
+            <p class="eyebrow violet"><span></span> 节省</p>
+            <h2 id="saving-title">省 token。</h2>
+          </div>
+          <div class="product-overview-copy">
+            <p>
+              对话的开头保持不变，这样服务商的缓存可以复用它（更便宜）；摘要压缩只在边界时进行。每次回复后显示 token 数，以及按设定价格估算的费用。
+            </p>
+            <div class="product-overview-points">
+              <article>
+                <strong>不变的对话开头</strong>
+                <span
+                  >对话的开头在每一轮都保持不变。</span
+                >
+              </article>
+              <article>
+                <strong>缓存</strong>
+                <span
+                  >服务商的缓存这样复用它：更便宜。</span
+                >
+              </article>
+              <article>
+                <strong>边界压缩</strong>
+                <span
+                  >摘要压缩只在边界时进行，每轮最多一次。</span
+                >
+              </article>
+              <article>
+                <strong>token 与费用计量</strong>
+                <span
+                  >每次回复后显示 token 数，以及按设定价格估算的费用。</span
+                >
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="name-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> 名字</p>
+            <h2 id="name-title">尼萨巴，书写与文士的女神。</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba 让人想到苏美尔的尼萨巴：她是书写与文士的女神。她的名字用 NAGA 楔形文字（<img
+                class="ninsaba-naga"
+                src="assets/ninsaba-naga.png"
+                alt="NAGA 楔形文字"
+                width="462"
+                height="319"
+              />）书写——这是程序的金色徽记。
+            </p>
+            <p>
+              名字的由来有争议；说它来自「nin」一词的解释并未得到证明。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="install-section" id="download" aria-labelledby="download-title">
+        <div class="container">
+          <div class="install-heading">
+            <div>
+              <p class="eyebrow"><span></span> 开源与下载</p>
+              <h2 id="download-title">GitHub 上的源码，MIT 许可证。</h2>
+            </div>
+            <p>
+              Ninsaba 是开源的：完整源码在 GitHub 上，采用 MIT 许可证。你可以下载源码，或打包成 ZIP——ZIP 是 GitHub 的自动打包。
+            </p>
+          </div>
+          <div class="ninsaba-download-actions">
+            <a
+              class="section-purchase-cta"
+              href="https://github.com/rizanerich-ship-it/ninsaba"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub 上的源码</a
+            >
+            <a
+              class="section-purchase-cta secondary"
+              href="https://github.com/rizanerich-ship-it/ninsaba/archive/refs/heads/main.zip"
+              >下载（ZIP）</a
+            >
+          </div>
+          <div class="terminal-grid ninsaba-install-grid">
+            <article class="terminal-card linux">
+              <header>
+                <span class="platform-glyph">&gt;_</span>
+                <div><strong>Linux</strong><small>Python 3</small></div>
+                <span class="terminal-example">安装</span
+                ><span class="terminal-status">01</span>
+              </header>
+              <div class="terminal-screen">
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>git clone https://github.com/rizanerich-ship-it/ninsaba.git</code>
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>cd ninsaba</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>python3 -m venv .venv</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>.venv/bin/pip install .</code>
+                <p class="terminal-comment">
+                  # 让 ninsaba 这个词在任何地方都能用（~/.local/bin 要在 PATH 里）
+                </p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ln -s "$PWD/.venv/bin/ninsaba" ~/.local/bin/ninsaba</code>
+                <p class="terminal-comment"># 运行</p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ninsaba</code>
+              </div>
+              <footer>
+                <p>
+                  确保 <code>~/.local/bin</code> 在 PATH 里。或者：
+                  <code>pipx install .</code> — 之后，
+                  <code>ninsaba</code> 这个词在任何地方都能用。
+                </p>
+                <button
+                  class="copy-command"
+                  data-copy="git clone https://github.com/rizanerich-ship-it/ninsaba.git&#10;cd ninsaba&#10;python3 -m venv .venv&#10;.venv/bin/pip install .&#10;ln -s &quot;$PWD/.venv/bin/ninsaba&quot; ~/.local/bin/ninsaba&#10;ninsaba"
+                  type="button"
+                >
+                  复制命令
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+      <dialog
+        class="platform-art-lightbox"
+        data-platform-art-lightbox
+        aria-label="放大的插图"
+      >
+        <button
+          type="button"
+          class="platform-art-lightbox-close"
+          data-platform-art-close
+          aria-label="关闭"
+        >
+          ×</button
+        ><img data-platform-art-image src="" alt="" />
+      </dialog>
+    </main>
+    <footer class="site-footer container" id="footer"><a class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a><p>联系我们：<a href="mailto:hello@amara.zone">hello@amara.zone</a> · <a href="../en/privacy.html">隐私政策</a></p><p class="translation-disclaimer">本译文由 AI 协作者生成，未经母语审校。如有修改建议，欢迎通过社交媒体向我们反馈。</p><p class="copyright">© 2026 AMARA.ZONE</p></footer>
+    <script>
+      document.querySelectorAll(".copy-command").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const command = button.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(command);
+          } catch {
+            const area = document.createElement("textarea");
+            area.value = command;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+          }
+          const original = button.textContent;
+          button.textContent = '已复制';
+          setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      });
+
+      const platformArtLightbox = document.querySelector(
+        "[data-platform-art-lightbox]",
+      );
+      if (platformArtLightbox) {
+        const fullImage = platformArtLightbox.querySelector(
+          "[data-platform-art-image]",
+        );
+        document.querySelectorAll("[data-platform-art]").forEach((button) =>
+          button.addEventListener("click", () => {
+            fullImage.src = button.dataset.platformArt;
+            fullImage.alt = button.dataset.platformArtAlt;
+            platformArtLightbox.showModal();
+          }),
+        );
+        platformArtLightbox
+          .querySelector("[data-platform-art-close]")
+          .addEventListener("click", () => platformArtLightbox.close());
+        platformArtLightbox.addEventListener("click", (event) => {
+          if (event.target === platformArtLightbox) platformArtLightbox.close();
+        });
+        platformArtLightbox.addEventListener("close", () => {
+          fullImage.removeAttribute("src");
+        });
+      }
+    </script>
+  </body>
+</html>

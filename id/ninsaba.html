@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="Ninsaba adalah asisten pemrograman baris perintah sumber terbuka (MIT): bekerja dengan penyedia apa pun yang kompatibel OpenAI, di mesin Anda sendiri dan dengan kunci API Anda sendiri. Satu terminal, model apa pun."/>
+<meta content="AMARA.ZONE" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="id_ID" property="og:locale"/>
+<meta content="https://amara.zone/id/ninsaba.html" property="og:url"/>
+<meta property="og:title" content="Ninsaba — CLI coding yang hemat dan independen dari penyedia"/>
+<meta property="og:description" content="Ninsaba adalah asisten pemrograman baris perintah sumber terbuka (MIT): bekerja dengan penyedia apa pun yang kompatibel OpenAI, di mesin Anda sendiri dan dengan kunci API Anda sendiri. Satu terminal, model apa pun."/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta name="twitter:title" content="Ninsaba — CLI coding yang hemat dan independen dari penyedia"/>
+<meta name="twitter:description" content="Ninsaba adalah asisten pemrograman baris perintah sumber terbuka (MIT): bekerja dengan penyedia apa pun yang kompatibel OpenAI, di mesin Anda sendiri dan dengan kunci API Anda sendiri. Satu terminal, model apa pun."/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" name="twitter:image"/>
+<link href="https://amara.zone/ninsaba.html" hreflang="hu" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="en" rel="alternate"/>
+<link href="https://amara.zone/de/ninsaba.html" hreflang="de" rel="alternate"/>
+<link href="https://amara.zone/fr/ninsaba.html" hreflang="fr" rel="alternate"/>
+<link href="https://amara.zone/es/ninsaba.html" hreflang="es" rel="alternate"/>
+<link href="https://amara.zone/it/ninsaba.html" hreflang="it" rel="alternate"/>
+<link href="https://amara.zone/pt/ninsaba.html" hreflang="pt" rel="alternate"/>
+<link href="https://amara.zone/ru/ninsaba.html" hreflang="ru" rel="alternate"/>
+<link href="https://amara.zone/tr/ninsaba.html" hreflang="tr" rel="alternate"/>
+<link href="https://amara.zone/id/ninsaba.html" hreflang="id" rel="alternate"/>
+<link href="https://amara.zone/ja/ninsaba.html" hreflang="ja" rel="alternate"/>
+<link href="https://amara.zone/ko/ninsaba.html" hreflang="ko" rel="alternate"/>
+<link href="https://amara.zone/zh/ninsaba.html" hreflang="zh" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="x-default" rel="alternate"/>
+<link rel="canonical" href="https://amara.zone/id/ninsaba.html" />
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>Ninsaba — CLI coding yang hemat dan independen dari penyedia</title>
+<link href="../styles.css?v=20261108a" rel="stylesheet"/>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b3c65a42-9f71-4806-b575-8bb869f5ebea"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ninsaba",
+  "keywords": "Ninsaba, CLI coding, asisten pemrograman baris perintah, API kompatibel OpenAI, DeepSeek, Ollama, LM Studio, sumber terbuka, MIT",
+  "description": "Ninsaba adalah asisten pemrograman baris perintah sumber terbuka (MIT): bekerja dengan penyedia apa pun yang kompatibel OpenAI, di mesin Anda sendiri dan dengan kunci API Anda sendiri. Satu terminal, model apa pun.",
+  "url": "https://amara.zone/id/ninsaba.html",
+  "inLanguage": "id",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux",
+  "softwareVersion": "0.1.0",
+  "image": "https://amara.zone/assets/ninsaba-hero-v1.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/rizanerich-ship-it/ninsaba",
+  "featureList": [
+    "Penyedia yang kompatibel OpenAI: OpenAI, DeepSeek, Groq, OpenRouter, Ollama atau LM Studio lokal",
+    "Percakapan di baris perintah dengan jawaban streaming",
+    "Alat: membaca, menulis, dan mengubah berkas; mendaftar folder; mencari; menjalankan perintah, perintah panjang juga bisa berjalan di latar belakang",
+    "Gerbang izin: di mode ask setiap langkah yang mengubah bertanya dulu; di mode full semuanya berjalan tanpa bertanya",
+    "Log sesi: lanjutkan dengan --continue atau pulihkan dengan --resume <id>",
+    "Pusat sesi (ninsaba sessions): daftar, ganti nama, sampah, pulihkan dari sampah, cari, saring",
+    "Memori: MEMORY.md yang ditulis tangan dan catatan otomatis di akhir sesi",
+    "Coba ulang otomatis, dengan penanda terlihat",
+    "Antarmuka Hongaria dan Inggris",
+    "Rilis pertama untuk Linux, dengan Python 3"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AMARA.ZONE",
+    "url": "https://amara.zone/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body class="products-page ninsaba-page">
+<header class="site-header products-header">
+<a aria-label="Beranda AMARA.ZONE" class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a>
+<nav aria-label="Navigasi utama"><a href="index.html#vilag">Dunia</a><a href="models.html">Sistem AI</a><a href="agents.html">Asisten</a><details class="products-menu active"><summary>Produk</summary><ul><li><a href="products.html">E.N.K.I.R.™</a></li><li><a href="ninsaba.html" aria-current="page">Ninsaba</a></li></ul></details><a href="community.html">Komunitas</a><a href="blog.html">Jurnal</a><a href="amara.html">Amara</a><a href="faq.html">Pertanyaan umum</a></nav>
+<details class="language-menu"><summary aria-label="Bahasa: Bahasa Indonesia" class="language">ID</summary><ul><li><a href="../ninsaba.html" hreflang="hu" lang="hu">Magyar</a></li><li><a href="../en/ninsaba.html" hreflang="en" lang="en">English</a></li><li><a href="../de/ninsaba.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/ninsaba.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/ninsaba.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/ninsaba.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pt/ninsaba.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../ru/ninsaba.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../tr/ninsaba.html" hreflang="tr" lang="tr">Türkçe</a></li><li><a aria-current="page" href="ninsaba.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../ja/ninsaba.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/ninsaba.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../zh/ninsaba.html" hreflang="zh" lang="zh">简体中文</a></li></ul></details>
+</header>
+    <main>
+      <section class="product-hero">
+        <div
+          class="ninsaba-hero-art"
+          role="img"
+          aria-label="Lambang obsidian dengan geometri lingkaran emas"
+        ></div>
+        <div class="product-hero-inner container">
+          <div class="product-copy">
+            <p class="eyebrow"><span></span> Produk kedua</p>
+            <h1>Ninsaba</h1>
+            <p class="product-acronym-line">CLI coding yang hemat dan independen dari penyedia</p>
+            <p class="product-tagline">Satu terminal, model apa pun.</p>
+            <p class="product-lead">
+              Anda memilih penyedia, program menghemat token.
+            </p>
+            <ul class="product-signals">
+              <li>Sumber terbuka (MIT)</li>
+              <li>Independen dari penyedia</li>
+              <li>Berjalan di mesin Anda sendiri</li>
+            </ul>
+            <a class="section-purchase-cta hero-purchase-cta" href="#download">Unduh dan pasang</a>
+            <p class="hero-setup-note">Rilis pertama untuk Linux (Python 3). Saat pertama kali dijalankan, Anda memasukkan penyedia, kunci, alamat, dan model.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="what-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> Apa ini?</p>
+            <h2 id="what-title">Asisten pemrograman baris perintah, di mesin Anda sendiri.</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba adalah asisten pemrograman baris perintah sumber terbuka (MIT). Ia tidak terikat pada satu model atau penyedia: saat pertama kali dijalankan, Anda memilih API kompatibel OpenAI mana yang dipakai (OpenAI, DeepSeek, Groq, OpenRouter, atau Ollama / LM Studio lokal), dan Anda memberikan kunci, alamat, serta nama model. Program berjalan di mesin Anda sendiri, dengan kunci API Anda sendiri.
+            </p>
+            <ul class="product-proof-points">
+              <li>Penyedia apa pun yang kompatibel OpenAI</li>
+              <li>Di mesin Anda sendiri, dengan kunci API Anda sendiri</li>
+              <li>Sumber terbuka, lisensi MIT</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-showcase" aria-labelledby="screen-title">
+        <div class="container">
+          <div class="work-showcase-heading">
+            <div>
+              <p class="eyebrow"><span></span> Layar awal</p>
+              <h2 id="screen-title">Beginilah tampilannya saat dijalankan.</h2>
+            </div>
+            <p>
+              Ninsaba berjalan di terminal. Di kepala layar Anda melihat model, direktori kerja, dan mode izin; di bawahnya perintah dan percakapan.
+            </p>
+          </div>
+          <figure class="work-showcase-single">
+            <button
+              class="work-showcase-zoom"
+              type="button"
+              data-platform-art="assets/ninsaba-screen-chat-v1.png"
+              data-platform-art-alt="Layar awal Ninsaba di jendela terminal: lambang, versi, model, direktori kerja, dan sapaan"
+              aria-label="Perbesar gambar"
+            >
+              <img
+                src="assets/ninsaba-screen-chat-v1.png"
+                alt="Layar awal Ninsaba di jendela terminal: lambang, versi, model, direktori kerja, dan sapaan"
+              />
+              <span class="work-showcase-zoom-hint" aria-hidden="true">⌕ Perbesar gambar</span>
+            </button>
+            <figcaption>
+              <strong>Saat bekerja.</strong>
+              <p>
+                Layar awal: lambang, versi, model, direktori kerja, mode izin, dan ID sesi. Di bawahnya perintah yang tersedia dan sapaan.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="product-details container" aria-labelledby="features-title">
+        <div>
+          <p class="eyebrow violet"><span></span> Apa yang bisa dilakukannya?</p>
+          <h2 id="features-title">Apa yang bisa dilakukannya di baris perintah.</h2>
+        </div>
+        <div class="details-list">
+          <article>
+            <span>→</span>
+            <h3>Percakapan di baris perintah</h3>
+            <p>Dengan jawaban streaming.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Alat</h3>
+            <p>
+              Membaca, menulis, dan mengubah berkas; mendaftar folder; mencari; menjalankan perintah. Perintah panjang juga bisa berjalan di latar belakang.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Gerbang izin</h3>
+            <p>
+              Di mode «ask» setiap langkah yang mengubah bertanya dulu (sekali / selalu dalam sesi ini / selalu / tidak); di mode «full» semuanya berjalan tanpa bertanya.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Log sesi</h3>
+            <p>
+              Setiap percakapan disimpan; bisa dilanjutkan (<code>--continue</code>) atau dipulihkan (<code>--resume &lt;id&gt;</code>).
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Pusat sesi</h3>
+            <p>
+              Dengan perintah <code>ninsaba sessions</code> : daftar, ganti nama, sampah, pulihkan dari sampah, cari, saring.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Memori</h3>
+            <p>
+              MEMORY.md yang ditulis tangan, dan catatan otomatis di akhir sesi.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Galat dan latensi</h3>
+            <p>Coba ulang otomatis, dengan penanda terlihat.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Antarmuka Hongaria dan Inggris</h3>
+            <p>Mengikuti bahasa mesin Anda.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Rilis pertama</h3>
+            <p>Untuk Linux, dengan Python 3.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="product-overview" aria-labelledby="saving-title">
+        <div class="container product-overview-layout">
+          <div>
+            <p class="eyebrow violet"><span></span> Hemat</p>
+            <h2 id="saving-title">Menghemat token.</h2>
+          </div>
+          <div class="product-overview-copy">
+            <p>
+              Awal percakapan tetap tidak berubah, sehingga cache penyedia memakainya ulang (lebih murah); pemadatan ringkasan hanya di batas. Setelah setiap jawaban, ia mencetak token dan, dengan harga yang ditentukan, perkiraan biaya.
+            </p>
+            <div class="product-overview-points">
+              <article>
+                <strong>Awal percakapan tidak berubah</strong>
+                <span
+                  >Awal percakapan tetap tidak berubah di setiap giliran.</span
+                >
+              </article>
+              <article>
+                <strong>Cache</strong>
+                <span
+                  >Cache penyedia memakainya ulang dengan begitu: lebih murah.</span
+                >
+              </article>
+              <article>
+                <strong>Pemadatan di batas</strong>
+                <span
+                  >Pemadatan ringkasan hanya di batas, paling banyak sekali per giliran.</span
+                >
+              </article>
+              <article>
+                <strong>Pengukur token dan biaya</strong>
+                <span
+                  >Setelah setiap jawaban, ia mencetak token dan, dengan harga yang ditentukan, perkiraan biaya.</span
+                >
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="name-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> Namanya</p>
+            <h2 id="name-title">Nisaba, dewi tulisan dan juru tulis.</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba menggemakan Nisaba dari Sumeria: ia adalah dewi tulisan dan juru tulis. Namanya ditulis dengan tanda paku NAGA (<img
+                class="ninsaba-naga"
+                src="assets/ninsaba-naga.png"
+                alt="Tanda paku NAGA"
+                width="462"
+                height="319"
+              />) — ini lambang emas program.
+            </p>
+            <p>
+              Asal nama itu diperdebatkan; penjelasan bahwa itu berasal dari kata «nin» belum terbukti.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="install-section" id="download" aria-labelledby="download-title">
+        <div class="container">
+          <div class="install-heading">
+            <div>
+              <p class="eyebrow"><span></span> Sumber terbuka dan unduhan</p>
+              <h2 id="download-title">Sumber di GitHub, di bawah lisensi MIT.</h2>
+            </div>
+            <p>
+              Ninsaba adalah sumber terbuka: seluruh kode sumber tersedia di GitHub, di bawah lisensi MIT. Anda bisa mengunduh sumbernya, atau semuanya dalam satu ZIP — ZIP adalah arsip otomatis GitHub.
+            </p>
+          </div>
+          <div class="ninsaba-download-actions">
+            <a
+              class="section-purchase-cta"
+              href="https://github.com/rizanerich-ship-it/ninsaba"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Sumber di GitHub</a
+            >
+            <a
+              class="section-purchase-cta secondary"
+              href="https://github.com/rizanerich-ship-it/ninsaba/archive/refs/heads/main.zip"
+              >Unduh (ZIP)</a
+            >
+          </div>
+          <div class="terminal-grid ninsaba-install-grid">
+            <article class="terminal-card linux">
+              <header>
+                <span class="platform-glyph">&gt;_</span>
+                <div><strong>Linux</strong><small>Python 3</small></div>
+                <span class="terminal-example">Pemasangan</span
+                ><span class="terminal-status">01</span>
+              </header>
+              <div class="terminal-screen">
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>git clone https://github.com/rizanerich-ship-it/ninsaba.git</code>
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>cd ninsaba</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>python3 -m venv .venv</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>.venv/bin/pip install .</code>
+                <p class="terminal-comment">
+                  # Agar kata ninsaba bisa dipakai dari mana saja (~/.local/bin harus ada di PATH)
+                </p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ln -s "$PWD/.venv/bin/ninsaba" ~/.local/bin/ninsaba</code>
+                <p class="terminal-comment"># Jalankan</p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ninsaba</code>
+              </div>
+              <footer>
+                <p>
+                  Pastikan <code>~/.local/bin</code> ada di PATH. Atau:
+                  <code>pipx install .</code> — setelah itu, kata
+                  <code>ninsaba</code> bisa dipakai dari mana saja.
+                </p>
+                <button
+                  class="copy-command"
+                  data-copy="git clone https://github.com/rizanerich-ship-it/ninsaba.git&#10;cd ninsaba&#10;python3 -m venv .venv&#10;.venv/bin/pip install .&#10;ln -s &quot;$PWD/.venv/bin/ninsaba&quot; ~/.local/bin/ninsaba&#10;ninsaba"
+                  type="button"
+                >
+                  Salin perintah
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+      <dialog
+        class="platform-art-lightbox"
+        data-platform-art-lightbox
+        aria-label="Ilustrasi diperbesar"
+      >
+        <button
+          type="button"
+          class="platform-art-lightbox-close"
+          data-platform-art-close
+          aria-label="Tutup"
+        >
+          ×</button
+        ><img data-platform-art-image src="" alt="" />
+      </dialog>
+    </main>
+    <footer class="site-footer container" id="footer"><a class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a><p>Kontak: <a href="mailto:hello@amara.zone">hello@amara.zone</a> · <a href="../en/privacy.html">Privasi</a></p><p class="translation-disclaimer">Terjemahan ini dibuat oleh kontributor AI tanpa peninjauan oleh penutur asli. Kirim saran perbaikan melalui media sosial kami.</p><p class="copyright">© 2026 AMARA.ZONE</p></footer>
+    <script>
+      document.querySelectorAll(".copy-command").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const command = button.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(command);
+          } catch {
+            const area = document.createElement("textarea");
+            area.value = command;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+          }
+          const original = button.textContent;
+          button.textContent = 'Disalin';
+          setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      });
+
+      const platformArtLightbox = document.querySelector(
+        "[data-platform-art-lightbox]",
+      );
+      if (platformArtLightbox) {
+        const fullImage = platformArtLightbox.querySelector(
+          "[data-platform-art-image]",
+        );
+        document.querySelectorAll("[data-platform-art]").forEach((button) =>
+          button.addEventListener("click", () => {
+            fullImage.src = button.dataset.platformArt;
+            fullImage.alt = button.dataset.platformArtAlt;
+            platformArtLightbox.showModal();
+          }),
+        );
+        platformArtLightbox
+          .querySelector("[data-platform-art-close]")
+          .addEventListener("click", () => platformArtLightbox.close());
+        platformArtLightbox.addEventListener("click", (event) => {
+          if (event.target === platformArtLightbox) platformArtLightbox.close();
+        });
+        platformArtLightbox.addEventListener("close", () => {
+          fullImage.removeAttribute("src");
+        });
+      }
+    </script>
+  </body>
+</html>

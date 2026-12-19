@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="Ninsaba はオープンソース（MIT）のコマンドライン・コーディングアシスタントです。OpenAI 互換のプロバイダーならどれでも、自分のマシンで、自分の API キーで動きます。ひとつのターミナル、どのモデルでも。"/>
+<meta content="AMARA.ZONE" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="ja_JP" property="og:locale"/>
+<meta content="https://amara.zone/ja/ninsaba.html" property="og:url"/>
+<meta property="og:title" content="Ninsaba — 節約志向のプロバイダー非依存 coding CLI"/>
+<meta property="og:description" content="Ninsaba はオープンソース（MIT）のコマンドライン・コーディングアシスタントです。OpenAI 互換のプロバイダーならどれでも、自分のマシンで、自分の API キーで動きます。ひとつのターミナル、どのモデルでも。"/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta name="twitter:title" content="Ninsaba — 節約志向のプロバイダー非依存 coding CLI"/>
+<meta name="twitter:description" content="Ninsaba はオープンソース（MIT）のコマンドライン・コーディングアシスタントです。OpenAI 互換のプロバイダーならどれでも、自分のマシンで、自分の API キーで動きます。ひとつのターミナル、どのモデルでも。"/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" name="twitter:image"/>
+<link href="https://amara.zone/ninsaba.html" hreflang="hu" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="en" rel="alternate"/>
+<link href="https://amara.zone/de/ninsaba.html" hreflang="de" rel="alternate"/>
+<link href="https://amara.zone/fr/ninsaba.html" hreflang="fr" rel="alternate"/>
+<link href="https://amara.zone/es/ninsaba.html" hreflang="es" rel="alternate"/>
+<link href="https://amara.zone/it/ninsaba.html" hreflang="it" rel="alternate"/>
+<link href="https://amara.zone/pt/ninsaba.html" hreflang="pt" rel="alternate"/>
+<link href="https://amara.zone/ru/ninsaba.html" hreflang="ru" rel="alternate"/>
+<link href="https://amara.zone/tr/ninsaba.html" hreflang="tr" rel="alternate"/>
+<link href="https://amara.zone/id/ninsaba.html" hreflang="id" rel="alternate"/>
+<link href="https://amara.zone/ja/ninsaba.html" hreflang="ja" rel="alternate"/>
+<link href="https://amara.zone/ko/ninsaba.html" hreflang="ko" rel="alternate"/>
+<link href="https://amara.zone/zh/ninsaba.html" hreflang="zh" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="x-default" rel="alternate"/>
+<link rel="canonical" href="https://amara.zone/ja/ninsaba.html" />
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>Ninsaba — 節約志向のプロバイダー非依存 coding CLI</title>
+<link href="../styles.css?v=20261108a" rel="stylesheet"/>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b3c65a42-9f71-4806-b575-8bb869f5ebea"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ninsaba",
+  "keywords": "Ninsaba, coding CLI, コマンドライン・コーディングアシスタント, OpenAI 互換 API, DeepSeek, Ollama, LM Studio, オープンソース, MIT",
+  "description": "Ninsaba はオープンソース（MIT）のコマンドライン・コーディングアシスタントです。OpenAI 互換のプロバイダーならどれでも、自分のマシンで、自分の API キーで動きます。ひとつのターミナル、どのモデルでも。",
+  "url": "https://amara.zone/ja/ninsaba.html",
+  "inLanguage": "ja",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux",
+  "softwareVersion": "0.1.0",
+  "image": "https://amara.zone/assets/ninsaba-hero-v1.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/rizanerich-ship-it/ninsaba",
+  "featureList": [
+    "OpenAI 互換プロバイダー：OpenAI、DeepSeek、Groq、OpenRouter、ローカルの Ollama または LM Studio",
+    "ストリーミング応答のコマンドライン会話",
+    "ツール：ファイルの読み書き・変更、フォルダ一覧、検索、コマンド実行（長いコマンドはバックグラウンドでも実行可能）",
+    "許可ゲート：ask モードでは変更する各ステップが先に確認し、full モードではすべて確認なしで実行",
+    "セッションログ：--continue で続行、--resume <id> で復元",
+    "セッションセンター（ninsaba sessions）：一覧、名前の変更、ゴミ箱、ゴミ箱から復元、検索、絞り込み",
+    "メモリ：手書きの MEMORY.md とセッション終了時の自動メモ",
+    "見える表示つきの自動再試行",
+    "ハンガリー語と英語のインターフェース",
+    "最初のリリースは Linux 用、Python 3 で"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AMARA.ZONE",
+    "url": "https://amara.zone/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body class="products-page ninsaba-page">
+<header class="site-header products-header">
+<a aria-label="AMARA.ZONE ホーム" class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a>
+<nav aria-label="メインナビゲーション"><a href="index.html#vilag">世界</a><a href="models.html">AIシステム</a><a href="agents.html">アシスタント</a><details class="products-menu active"><summary>プロダクト</summary><ul><li><a href="products.html">E.N.K.I.R.™</a></li><li><a href="ninsaba.html" aria-current="page">Ninsaba</a></li></ul></details><a href="community.html">コミュニティ</a><a href="blog.html">日誌</a><a href="amara.html">Amara</a><a href="faq.html">よくある質問</a></nav>
+<details class="language-menu"><summary aria-label="言語：日本語" class="language">JA</summary><ul><li><a href="../ninsaba.html" hreflang="hu" lang="hu">Magyar</a></li><li><a href="../en/ninsaba.html" hreflang="en" lang="en">English</a></li><li><a href="../de/ninsaba.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/ninsaba.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/ninsaba.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/ninsaba.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pt/ninsaba.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../ru/ninsaba.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../tr/ninsaba.html" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="../id/ninsaba.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a aria-current="page" href="ninsaba.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/ninsaba.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../zh/ninsaba.html" hreflang="zh" lang="zh">简体中文</a></li></ul></details>
+</header>
+    <main>
+      <section class="product-hero">
+        <div
+          class="ninsaba-hero-art"
+          role="img"
+          aria-label="金色の円の幾何学模様をもつ黒曜石のエンブレム"
+        ></div>
+        <div class="product-hero-inner container">
+          <div class="product-copy">
+            <p class="eyebrow"><span></span> 2 つ目の製品</p>
+            <h1>Ninsaba</h1>
+            <p class="product-acronym-line">節約志向のプロバイダー非依存 coding CLI</p>
+            <p class="product-tagline">ひとつのターミナル、どのモデルでも。</p>
+            <p class="product-lead">
+              プロバイダーは自分で選び、プログラムがトークンを節約します。
+            </p>
+            <ul class="product-signals">
+              <li>オープンソース（MIT）</li>
+              <li>プロバイダー非依存</li>
+              <li>自分のマシンで動く</li>
+            </ul>
+            <a class="section-purchase-cta hero-purchase-cta" href="#download">ダウンロードとインストール</a>
+            <p class="hero-setup-note">最初のリリースは Linux 用（Python 3）です。初回起動時にプロバイダー、キー、アドレス、モデルを入力します。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="what-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> これは何？</p>
+            <h2 id="what-title">自分のマシンで動く、コマンドラインのコーディングアシスタント。</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba はオープンソース（MIT）のコマンドライン・コーディングアシスタントです。特定のモデルやプロバイダーに縛られません。初回起動時に、どの OpenAI 互換 API を使うか（OpenAI、DeepSeek、Groq、OpenRouter、またはローカルの Ollama / LM Studio）を自分で選び、キー、アドレス、モデル名を入力します。プログラムは自分のマシンで、自分の API キーで動きます。
+            </p>
+            <ul class="product-proof-points">
+              <li>OpenAI 互換のプロバイダーならどれでも</li>
+              <li>自分のマシンで、自分の API キーで</li>
+              <li>オープンソース、MIT ライセンス</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-showcase" aria-labelledby="screen-title">
+        <div class="container">
+          <div class="work-showcase-heading">
+            <div>
+              <p class="eyebrow"><span></span> 起動画面</p>
+              <h2 id="screen-title">起動時はこのように見えます。</h2>
+            </div>
+            <p>
+              Ninsaba はターミナルで動きます。ヘッダーにはモデル、作業ディレクトリ、許可モードが表示され、その下にコマンドと会話があります。
+            </p>
+          </div>
+          <figure class="work-showcase-single">
+            <button
+              class="work-showcase-zoom"
+              type="button"
+              data-platform-art="assets/ninsaba-screen-chat-v1.png"
+              data-platform-art-alt="Ninsaba の起動画面（ターミナルウィンドウ）：エンブレム、バージョン、モデル、作業ディレクトリ、挨拶"
+              aria-label="画像を拡大"
+            >
+              <img
+                src="assets/ninsaba-screen-chat-v1.png"
+                alt="Ninsaba の起動画面（ターミナルウィンドウ）：エンブレム、バージョン、モデル、作業ディレクトリ、挨拶"
+              />
+              <span class="work-showcase-zoom-hint" aria-hidden="true">⌕ 画像を拡大</span>
+            </button>
+            <figcaption>
+              <strong>動作中。</strong>
+              <p>
+                起動画面：エンブレム、バージョン、モデル、作業ディレクトリ、許可モード、セッション ID。その下に使えるコマンドと挨拶。
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="product-details container" aria-labelledby="features-title">
+        <div>
+          <p class="eyebrow violet"><span></span> 何ができる？</p>
+          <h2 id="features-title">コマンドラインでできること。</h2>
+        </div>
+        <div class="details-list">
+          <article>
+            <span>→</span>
+            <h3>コマンドラインでの会話</h3>
+            <p>ストリーミングで届く応答。</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>ツール</h3>
+            <p>
+              ファイルの読み書き・変更、フォルダ一覧、検索、コマンド実行。長いコマンドはバックグラウンドでも実行できます。
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>許可ゲート</h3>
+            <p>
+              ask モードでは変更する各ステップが先に確認します（一度だけ / このセッションでは常に / 常に / いいえ）。full モードではすべて確認なしで実行します。
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>セッションログ</h3>
+            <p>
+              すべての会話が保存され、続行（<code>--continue</code>）または復元（<code>--resume &lt;id&gt;</code>）できます。
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>セッションセンター</h3>
+            <p>
+               <code>ninsaba sessions</code> コマンドで：一覧、名前の変更、ゴミ箱、ゴミ箱から復元、検索、絞り込み。
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>メモリ</h3>
+            <p>
+              手書きの MEMORY.md と、セッション終了時の自動メモ。
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>エラーと遅延</h3>
+            <p>見える表示つきの自動再試行。</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>ハンガリー語と英語のインターフェース</h3>
+            <p>マシンの言語に従います。</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>最初のリリース</h3>
+            <p>Linux 用、Python 3 で。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="product-overview" aria-labelledby="saving-title">
+        <div class="container product-overview-layout">
+          <div>
+            <p class="eyebrow violet"><span></span> 節約</p>
+            <h2 id="saving-title">トークンを節約します。</h2>
+          </div>
+          <div class="product-overview-copy">
+            <p>
+              会話の先頭は変わらないので、プロバイダーのキャッシュが再利用します（安くなります）。要約圧縮は限界のときだけ。応答のたびにトークン数と、設定した価格での推定コストを表示します。
+            </p>
+            <div class="product-overview-points">
+              <article>
+                <strong>変わらない会話の先頭</strong>
+                <span
+                  >会話の先頭は毎ターン変わりません。</span
+                >
+              </article>
+              <article>
+                <strong>キャッシュ</strong>
+                <span
+                  >プロバイダーのキャッシュがそうやって再利用します：安くなります。</span
+                >
+              </article>
+              <article>
+                <strong>限界での圧縮</strong>
+                <span
+                  >要約圧縮は限界のときだけ、1 ターンに最大 1 回。</span
+                >
+              </article>
+              <article>
+                <strong>トークンとコストの表示</strong>
+                <span
+                  >応答のたびにトークン数と、設定した価格での推定コストを表示します。</span
+                >
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="name-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> 名前</p>
+            <h2 id="name-title">ニサバ、書と書記の女神。</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba はシュメールのニサバにちなみます：彼女は書と書記の女神です。その名は NAGA の楔形文字（<img
+                class="ninsaba-naga"
+                src="assets/ninsaba-naga.png"
+                alt="NAGA の楔形文字"
+                width="462"
+                height="319"
+              />）で書かれていました — これがプログラムの金色のエンブレムです。
+            </p>
+            <p>
+              名前の由来は議論があります。「nin」という言葉から来たという説明は証明されていません。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="install-section" id="download" aria-labelledby="download-title">
+        <div class="container">
+          <div class="install-heading">
+            <div>
+              <p class="eyebrow"><span></span> オープンソースとダウンロード</p>
+              <h2 id="download-title">GitHub のソース、MIT ライセンス。</h2>
+            </div>
+            <p>
+              Ninsaba はオープンソースです：すべてのソースコードは GitHub で、MIT ライセンスの下で公開されています。ソースをダウンロードするか、まとめて ZIP で — ZIP は GitHub の自動パッケージです。
+            </p>
+          </div>
+          <div class="ninsaba-download-actions">
+            <a
+              class="section-purchase-cta"
+              href="https://github.com/rizanerich-ship-it/ninsaba"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub のソース</a
+            >
+            <a
+              class="section-purchase-cta secondary"
+              href="https://github.com/rizanerich-ship-it/ninsaba/archive/refs/heads/main.zip"
+              >ダウンロード（ZIP）</a
+            >
+          </div>
+          <div class="terminal-grid ninsaba-install-grid">
+            <article class="terminal-card linux">
+              <header>
+                <span class="platform-glyph">&gt;_</span>
+                <div><strong>Linux</strong><small>Python 3</small></div>
+                <span class="terminal-example">インストール</span
+                ><span class="terminal-status">01</span>
+              </header>
+              <div class="terminal-screen">
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>git clone https://github.com/rizanerich-ship-it/ninsaba.git</code>
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>cd ninsaba</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>python3 -m venv .venv</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>.venv/bin/pip install .</code>
+                <p class="terminal-comment">
+                  # ninsaba というコマンドがどこからでも使えるように（~/.local/bin を PATH に入れる）
+                </p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ln -s "$PWD/.venv/bin/ninsaba" ~/.local/bin/ninsaba</code>
+                <p class="terminal-comment"># 起動</p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ninsaba</code>
+              </div>
+              <footer>
+                <p>
+                   <code>~/.local/bin</code> が PATH にあるようにしてください。または：
+                  <code>pipx install .</code> — それから、
+                  <code>ninsaba</code> という言葉がどこからでも使えます。
+                </p>
+                <button
+                  class="copy-command"
+                  data-copy="git clone https://github.com/rizanerich-ship-it/ninsaba.git&#10;cd ninsaba&#10;python3 -m venv .venv&#10;.venv/bin/pip install .&#10;ln -s &quot;$PWD/.venv/bin/ninsaba&quot; ~/.local/bin/ninsaba&#10;ninsaba"
+                  type="button"
+                >
+                  コマンドをコピー
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+      <dialog
+        class="platform-art-lightbox"
+        data-platform-art-lightbox
+        aria-label="拡大したイラスト"
+      >
+        <button
+          type="button"
+          class="platform-art-lightbox-close"
+          data-platform-art-close
+          aria-label="閉じる"
+        >
+          ×</button
+        ><img data-platform-art-image src="" alt="" />
+      </dialog>
+    </main>
+    <footer class="site-footer container" id="footer"><a class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a><p>お問い合わせ：<a href="mailto:hello@amara.zone">hello@amara.zone</a> · <a href="../en/privacy.html">プライバシー</a></p><p class="translation-disclaimer">この翻訳はAIコントリビューターによって作成されたものであり、ネイティブスピーカーによる校閲は行われていません。修正のご提案は公式SNSよりお寄せください。</p><p class="copyright">© 2026 AMARA.ZONE</p></footer>
+    <script>
+      document.querySelectorAll(".copy-command").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const command = button.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(command);
+          } catch {
+            const area = document.createElement("textarea");
+            area.value = command;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+          }
+          const original = button.textContent;
+          button.textContent = 'コピーしました';
+          setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      });
+
+      const platformArtLightbox = document.querySelector(
+        "[data-platform-art-lightbox]",
+      );
+      if (platformArtLightbox) {
+        const fullImage = platformArtLightbox.querySelector(
+          "[data-platform-art-image]",
+        );
+        document.querySelectorAll("[data-platform-art]").forEach((button) =>
+          button.addEventListener("click", () => {
+            fullImage.src = button.dataset.platformArt;
+            fullImage.alt = button.dataset.platformArtAlt;
+            platformArtLightbox.showModal();
+          }),
+        );
+        platformArtLightbox
+          .querySelector("[data-platform-art-close]")
+          .addEventListener("click", () => platformArtLightbox.close());
+        platformArtLightbox.addEventListener("click", (event) => {
+          if (event.target === platformArtLightbox) platformArtLightbox.close();
+        });
+        platformArtLightbox.addEventListener("close", () => {
+          fullImage.removeAttribute("src");
+        });
+      }
+    </script>
+  </body>
+</html>

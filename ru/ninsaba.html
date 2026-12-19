@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="Ninsaba — открытый (MIT) ассистент-программист в командной строке: работает с любым поставщиком, совместимым с OpenAI, на вашем компьютере и с вашим собственным API-ключом. Один терминал, любая модель."/>
+<meta content="AMARA.ZONE" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta content="https://amara.zone/ru/ninsaba.html" property="og:url"/>
+<meta property="og:title" content="Ninsaba — экономный coding CLI, не зависящий от поставщика"/>
+<meta property="og:description" content="Ninsaba — открытый (MIT) ассистент-программист в командной строке: работает с любым поставщиком, совместимым с OpenAI, на вашем компьютере и с вашим собственным API-ключом. Один терминал, любая модель."/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta name="twitter:title" content="Ninsaba — экономный coding CLI, не зависящий от поставщика"/>
+<meta name="twitter:description" content="Ninsaba — открытый (MIT) ассистент-программист в командной строке: работает с любым поставщиком, совместимым с OpenAI, на вашем компьютере и с вашим собственным API-ключом. Один терминал, любая модель."/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" name="twitter:image"/>
+<link href="https://amara.zone/ninsaba.html" hreflang="hu" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="en" rel="alternate"/>
+<link href="https://amara.zone/de/ninsaba.html" hreflang="de" rel="alternate"/>
+<link href="https://amara.zone/fr/ninsaba.html" hreflang="fr" rel="alternate"/>
+<link href="https://amara.zone/es/ninsaba.html" hreflang="es" rel="alternate"/>
+<link href="https://amara.zone/it/ninsaba.html" hreflang="it" rel="alternate"/>
+<link href="https://amara.zone/pt/ninsaba.html" hreflang="pt" rel="alternate"/>
+<link href="https://amara.zone/ru/ninsaba.html" hreflang="ru" rel="alternate"/>
+<link href="https://amara.zone/tr/ninsaba.html" hreflang="tr" rel="alternate"/>
+<link href="https://amara.zone/id/ninsaba.html" hreflang="id" rel="alternate"/>
+<link href="https://amara.zone/ja/ninsaba.html" hreflang="ja" rel="alternate"/>
+<link href="https://amara.zone/ko/ninsaba.html" hreflang="ko" rel="alternate"/>
+<link href="https://amara.zone/zh/ninsaba.html" hreflang="zh" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="x-default" rel="alternate"/>
+<link rel="canonical" href="https://amara.zone/ru/ninsaba.html" />
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>Ninsaba — экономный coding CLI, не зависящий от поставщика</title>
+<link href="../styles.css?v=20261108a" rel="stylesheet"/>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b3c65a42-9f71-4806-b575-8bb869f5ebea"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ninsaba",
+  "keywords": "Ninsaba, coding CLI, ассистент-программист в командной строке, OpenAI-совместимый API, DeepSeek, Ollama, LM Studio, открытый код, MIT",
+  "description": "Ninsaba — открытый (MIT) ассистент-программист в командной строке: работает с любым поставщиком, совместимым с OpenAI, на вашем компьютере и с вашим собственным API-ключом. Один терминал, любая модель.",
+  "url": "https://amara.zone/ru/ninsaba.html",
+  "inLanguage": "ru",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux",
+  "softwareVersion": "0.1.0",
+  "image": "https://amara.zone/assets/ninsaba-hero-v1.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/rizanerich-ship-it/ninsaba",
+  "featureList": [
+    "Поставщики, совместимые с OpenAI: OpenAI, DeepSeek, Groq, OpenRouter, локальные Ollama или LM Studio",
+    "Разговор в командной строке с потоковыми ответами",
+    "Инструменты: чтение, запись и изменение файлов; список папок; поиск; запуск команд, длинные команды могут работать и в фоне",
+    "Контроль разрешений: в режиме ask каждый изменяющий шаг сначала спрашивает; в режиме full всё выполняется без вопросов",
+    "Журнал сеансов: продолжить с --continue или возобновить с --resume <id>",
+    "Центр сеансов (ninsaba sessions): список, переименование, корзина, восстановление из корзины, поиск, фильтр",
+    "Память: написанный вручную MEMORY.md и автоматическая заметка в конце сеанса",
+    "Автоматический повтор с видимым индикатором",
+    "Венгерский и английский интерфейс",
+    "Первый выпуск — для Linux, с Python 3"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AMARA.ZONE",
+    "url": "https://amara.zone/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body class="products-page ninsaba-page">
+<header class="site-header products-header">
+<a aria-label="Главная AMARA.ZONE" class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a>
+<nav aria-label="Основная навигация"><a href="index.html#vilag">Мир</a><a href="models.html">ИИ-системы</a><a href="agents.html">Ассистенты</a><details class="products-menu active"><summary>Продукты</summary><ul><li><a href="products.html">E.N.K.I.R.™</a></li><li><a href="ninsaba.html" aria-current="page">Ninsaba</a></li></ul></details><a href="community.html">Сообщество</a><a href="blog.html">Журнал</a><a href="amara.html">Амара</a><a href="faq.html">Вопросы и ответы</a></nav>
+<details class="language-menu"><summary aria-label="Язык: Русский" class="language">RU</summary><ul><li><a href="../ninsaba.html" hreflang="hu" lang="hu">Magyar</a></li><li><a href="../en/ninsaba.html" hreflang="en" lang="en">English</a></li><li><a href="../de/ninsaba.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/ninsaba.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/ninsaba.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/ninsaba.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pt/ninsaba.html" hreflang="pt" lang="pt">Português</a></li><li><a aria-current="page" href="ninsaba.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../tr/ninsaba.html" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="../id/ninsaba.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../ja/ninsaba.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/ninsaba.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../zh/ninsaba.html" hreflang="zh" lang="zh">简体中文</a></li></ul></details>
+</header>
+    <main>
+      <section class="product-hero">
+        <div
+          class="ninsaba-hero-art"
+          role="img"
+          aria-label="Обсидиановый знак с золотой геометрией кругов"
+        ></div>
+        <div class="product-hero-inner container">
+          <div class="product-copy">
+            <p class="eyebrow"><span></span> Второй продукт</p>
+            <h1>Ninsaba</h1>
+            <p class="product-acronym-line">Экономный, не зависящий от поставщика coding CLI</p>
+            <p class="product-tagline">Один терминал, любая модель.</p>
+            <p class="product-lead">
+              Вы выбираете поставщика, программа экономит токены.
+            </p>
+            <ul class="product-signals">
+              <li>Открытый код (MIT)</li>
+              <li>Не зависит от поставщика</li>
+              <li>Работает на вашем компьютере</li>
+            </ul>
+            <a class="section-purchase-cta hero-purchase-cta" href="#download">Скачать и установить</a>
+            <p class="hero-setup-note">Первый выпуск — для Linux (Python 3). При первом запуске вы указываете поставщика, ключ, адрес и модель.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="what-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> Что это?</p>
+            <h2 id="what-title">Ассистент-программист в командной строке, на вашем компьютере.</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba — открытый (MIT) ассистент-программист в командной строке. Он не привязан ни к одной модели или поставщику: при первом запуске вы сами выбираете, какой OpenAI-совместимый API он использует (OpenAI, DeepSeek, Groq, OpenRouter или локальный Ollama / LM Studio), и сами указываете ключ, адрес и имя модели. Программа работает на вашем компьютере, с вашим собственным API-ключом.
+            </p>
+            <ul class="product-proof-points">
+              <li>Любой поставщик, совместимый с OpenAI</li>
+              <li>На вашем компьютере, с вашим собственным API-ключом</li>
+              <li>Открытый код, лицензия MIT</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-showcase" aria-labelledby="screen-title">
+        <div class="container">
+          <div class="work-showcase-heading">
+            <div>
+              <p class="eyebrow"><span></span> Начальный экран</p>
+              <h2 id="screen-title">Так это выглядит при запуске.</h2>
+            </div>
+            <p>
+              Ninsaba работает в терминале. В заголовке вы видите модель, рабочий каталог и режим разрешений; ниже — команды и разговор.
+            </p>
+          </div>
+          <figure class="work-showcase-single">
+            <button
+              class="work-showcase-zoom"
+              type="button"
+              data-platform-art="assets/ninsaba-screen-chat-v1.png"
+              data-platform-art-alt="Начальный экран Ninsaba в окне терминала: знак, версия, модель, рабочий каталог и приветствие"
+              aria-label="Увеличить изображение"
+            >
+              <img
+                src="assets/ninsaba-screen-chat-v1.png"
+                alt="Начальный экран Ninsaba в окне терминала: знак, версия, модель, рабочий каталог и приветствие"
+              />
+              <span class="work-showcase-zoom-hint" aria-hidden="true">⌕ Увеличить изображение</span>
+            </button>
+            <figcaption>
+              <strong>В работе.</strong>
+              <p>
+                Начальный экран: знак, версия, модель, рабочий каталог, режим разрешений и идентификатор сеанса. Ниже — доступные команды и приветствие.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="product-details container" aria-labelledby="features-title">
+        <div>
+          <p class="eyebrow violet"><span></span> Что умеет?</p>
+          <h2 id="features-title">Что он умеет в командной строке.</h2>
+        </div>
+        <div class="details-list">
+          <article>
+            <span>→</span>
+            <h3>Разговор в командной строке</h3>
+            <p>С потоковыми ответами.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Инструменты</h3>
+            <p>
+              Чтение, запись и изменение файлов; список папок; поиск; запуск команд. Длинные команды могут работать и в фоне.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Контроль разрешений</h3>
+            <p>
+              В режиме «ask» каждый изменяющий шаг сначала спрашивает (один раз / всегда в этом сеансе / всегда / нет); в режиме «full» всё выполняется без вопросов.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Журнал сеансов</h3>
+            <p>
+              Каждый разговор сохраняется; его можно продолжить (<code>--continue</code>) или возобновить (<code>--resume &lt;id&gt;</code>).
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Центр сеансов</h3>
+            <p>
+              С помощью команды <code>ninsaba sessions</code> : список, переименование, корзина, восстановление из корзины, поиск, фильтр.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Память</h3>
+            <p>
+              Написанный вручную MEMORY.md и автоматическая заметка в конце сеанса.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Ошибки и задержка</h3>
+            <p>Автоматический повтор с видимым индикатором.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Венгерский и английский интерфейс</h3>
+            <p>Следует языку вашего компьютера.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Первый выпуск</h3>
+            <p>Для Linux, с Python 3.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="product-overview" aria-labelledby="saving-title">
+        <div class="container product-overview-layout">
+          <div>
+            <p class="eyebrow violet"><span></span> Экономно</p>
+            <h2 id="saving-title">Экономит токены.</h2>
+          </div>
+          <div class="product-overview-copy">
+            <p>
+              Начало разговора остаётся неизменным, поэтому кэш поставщика использует его повторно (дешевле); сжатие с пересказом — только на пределе. После каждого ответа печатает токены, а при заданных ценах — оценку стоимости.
+            </p>
+            <div class="product-overview-points">
+              <article>
+                <strong>Неизменное начало разговора</strong>
+                <span
+                  >Начало разговора остаётся неизменным в каждом круге.</span
+                >
+              </article>
+              <article>
+                <strong>Кэш</strong>
+                <span
+                  >Кэш поставщика так использует его повторно: дешевле.</span
+                >
+              </article>
+              <article>
+                <strong>Сжатие на пределе</strong>
+                <span
+                  >Сжатие с пересказом только на пределе, не более одного раза за круг.</span
+                >
+              </article>
+              <article>
+                <strong>Счётчик токенов и стоимости</strong>
+                <span
+                  >После каждого ответа печатает токены, а при заданных ценах — оценку стоимости.</span
+                >
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="name-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> Имя</p>
+            <h2 id="name-title">Нисаба, богиня письма и писцов.</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba перекликается с шумерской Нисабой: она — богиня письма и писцов. Её имя записывали клинописным знаком NAGA (<img
+                class="ninsaba-naga"
+                src="assets/ninsaba-naga.png"
+                alt="Клинописный знак NAGA"
+                width="462"
+                height="319"
+              />) — это золотой знак программы.
+            </p>
+            <p>
+              Происхождение имени спорно; объяснение, что оно происходит от слова «nin», не доказано.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="install-section" id="download" aria-labelledby="download-title">
+        <div class="container">
+          <div class="install-heading">
+            <div>
+              <p class="eyebrow"><span></span> Открытый код и скачивание</p>
+              <h2 id="download-title">Исходный код на GitHub, под лицензией MIT.</h2>
+            </div>
+            <p>
+              Ninsaba — открытый код: полный исходный код доступен на GitHub, под лицензией MIT. Можно скачать исходный код или всё целиком в ZIP — ZIP — это автоматический архив GitHub.
+            </p>
+          </div>
+          <div class="ninsaba-download-actions">
+            <a
+              class="section-purchase-cta"
+              href="https://github.com/rizanerich-ship-it/ninsaba"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Исходный код на GitHub</a
+            >
+            <a
+              class="section-purchase-cta secondary"
+              href="https://github.com/rizanerich-ship-it/ninsaba/archive/refs/heads/main.zip"
+              >Скачать (ZIP)</a
+            >
+          </div>
+          <div class="terminal-grid ninsaba-install-grid">
+            <article class="terminal-card linux">
+              <header>
+                <span class="platform-glyph">&gt;_</span>
+                <div><strong>Linux</strong><small>Python 3</small></div>
+                <span class="terminal-example">Установка</span
+                ><span class="terminal-status">01</span>
+              </header>
+              <div class="terminal-screen">
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>git clone https://github.com/rizanerich-ship-it/ninsaba.git</code>
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>cd ninsaba</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>python3 -m venv .venv</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>.venv/bin/pip install .</code>
+                <p class="terminal-comment">
+                  # Чтобы слово ninsaba работало откуда угодно (~/.local/bin должен быть в PATH)
+                </p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ln -s "$PWD/.venv/bin/ninsaba" ~/.local/bin/ninsaba</code>
+                <p class="terminal-comment"># Запуск</p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ninsaba</code>
+              </div>
+              <footer>
+                <p>
+                  Убедитесь, что <code>~/.local/bin</code> есть в PATH. Или:
+                  <code>pipx install .</code> — после этого слово
+                  <code>ninsaba</code> работает откуда угодно.
+                </p>
+                <button
+                  class="copy-command"
+                  data-copy="git clone https://github.com/rizanerich-ship-it/ninsaba.git&#10;cd ninsaba&#10;python3 -m venv .venv&#10;.venv/bin/pip install .&#10;ln -s &quot;$PWD/.venv/bin/ninsaba&quot; ~/.local/bin/ninsaba&#10;ninsaba"
+                  type="button"
+                >
+                  Копировать команды
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+      <dialog
+        class="platform-art-lightbox"
+        data-platform-art-lightbox
+        aria-label="Увеличенная иллюстрация"
+      >
+        <button
+          type="button"
+          class="platform-art-lightbox-close"
+          data-platform-art-close
+          aria-label="Закрыть"
+        >
+          ×</button
+        ><img data-platform-art-image src="" alt="" />
+      </dialog>
+    </main>
+    <footer class="site-footer container" id="footer"><a class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a><p>Связь: <a href="mailto:hello@amara.zone">hello@amara.zone</a> · <a href="../en/privacy.html">Конфиденциальность</a></p><p class="translation-disclaimer">Перевод подготовлен ИИ-ассистентами без вычитки носителями языка. Предложения по улучшению отправляйте в наши соцсети.</p><p class="copyright">© 2026 AMARA.ZONE</p></footer>
+    <script>
+      document.querySelectorAll(".copy-command").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const command = button.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(command);
+          } catch {
+            const area = document.createElement("textarea");
+            area.value = command;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+          }
+          const original = button.textContent;
+          button.textContent = 'Скопировано';
+          setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      });
+
+      const platformArtLightbox = document.querySelector(
+        "[data-platform-art-lightbox]",
+      );
+      if (platformArtLightbox) {
+        const fullImage = platformArtLightbox.querySelector(
+          "[data-platform-art-image]",
+        );
+        document.querySelectorAll("[data-platform-art]").forEach((button) =>
+          button.addEventListener("click", () => {
+            fullImage.src = button.dataset.platformArt;
+            fullImage.alt = button.dataset.platformArtAlt;
+            platformArtLightbox.showModal();
+          }),
+        );
+        platformArtLightbox
+          .querySelector("[data-platform-art-close]")
+          .addEventListener("click", () => platformArtLightbox.close());
+        platformArtLightbox.addEventListener("click", (event) => {
+          if (event.target === platformArtLightbox) platformArtLightbox.close();
+        });
+        platformArtLightbox.addEventListener("close", () => {
+          fullImage.removeAttribute("src");
+        });
+      }
+    </script>
+  </body>
+</html>

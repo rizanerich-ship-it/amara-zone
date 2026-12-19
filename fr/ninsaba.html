@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="Ninsaba est un assistant de codage en ligne de commande open source (MIT) : il fonctionne avec tout fournisseur compatible OpenAI, sur votre propre machine et avec votre propre clé API. Un terminal, n’importe quel modèle."/>
+<meta content="AMARA.ZONE" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="https://amara.zone/fr/ninsaba.html" property="og:url"/>
+<meta property="og:title" content="Ninsaba — un CLI de codage économe et indépendant du fournisseur"/>
+<meta property="og:description" content="Ninsaba est un assistant de codage en ligne de commande open source (MIT) : il fonctionne avec tout fournisseur compatible OpenAI, sur votre propre machine et avec votre propre clé API. Un terminal, n’importe quel modèle."/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta name="twitter:title" content="Ninsaba — un CLI de codage économe et indépendant du fournisseur"/>
+<meta name="twitter:description" content="Ninsaba est un assistant de codage en ligne de commande open source (MIT) : il fonctionne avec tout fournisseur compatible OpenAI, sur votre propre machine et avec votre propre clé API. Un terminal, n’importe quel modèle."/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" name="twitter:image"/>
+<link href="https://amara.zone/ninsaba.html" hreflang="hu" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="en" rel="alternate"/>
+<link href="https://amara.zone/de/ninsaba.html" hreflang="de" rel="alternate"/>
+<link href="https://amara.zone/fr/ninsaba.html" hreflang="fr" rel="alternate"/>
+<link href="https://amara.zone/es/ninsaba.html" hreflang="es" rel="alternate"/>
+<link href="https://amara.zone/it/ninsaba.html" hreflang="it" rel="alternate"/>
+<link href="https://amara.zone/pt/ninsaba.html" hreflang="pt" rel="alternate"/>
+<link href="https://amara.zone/ru/ninsaba.html" hreflang="ru" rel="alternate"/>
+<link href="https://amara.zone/tr/ninsaba.html" hreflang="tr" rel="alternate"/>
+<link href="https://amara.zone/id/ninsaba.html" hreflang="id" rel="alternate"/>
+<link href="https://amara.zone/ja/ninsaba.html" hreflang="ja" rel="alternate"/>
+<link href="https://amara.zone/ko/ninsaba.html" hreflang="ko" rel="alternate"/>
+<link href="https://amara.zone/zh/ninsaba.html" hreflang="zh" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="x-default" rel="alternate"/>
+<link rel="canonical" href="https://amara.zone/fr/ninsaba.html" />
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>Ninsaba — un CLI de codage économe et indépendant du fournisseur</title>
+<link href="../styles.css?v=20261108a" rel="stylesheet"/>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b3c65a42-9f71-4806-b575-8bb869f5ebea"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ninsaba",
+  "keywords": "Ninsaba, CLI de codage, assistant de codage en ligne de commande, API compatible OpenAI, DeepSeek, Ollama, LM Studio, open source, MIT",
+  "description": "Ninsaba est un assistant de codage en ligne de commande open source (MIT) : il fonctionne avec tout fournisseur compatible OpenAI, sur votre propre machine et avec votre propre clé API. Un terminal, n’importe quel modèle.",
+  "url": "https://amara.zone/fr/ninsaba.html",
+  "inLanguage": "fr",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux",
+  "softwareVersion": "0.1.0",
+  "image": "https://amara.zone/assets/ninsaba-hero-v1.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/rizanerich-ship-it/ninsaba",
+  "featureList": [
+    "Fournisseurs compatibles OpenAI : OpenAI, DeepSeek, Groq, OpenRouter, Ollama ou LM Studio en local",
+    "Conversation en ligne de commande avec réponses au fil de l’eau",
+    "Outils : lire, écrire et modifier des fichiers ; lister un dossier ; chercher ; exécuter des commandes, les longues commandes peuvent aussi tourner en arrière-plan",
+    "Garde de permission : en mode « ask », chaque étape qui modifie demande d’abord ; en mode « full », tout s’exécute sans demander",
+    "Journal de session : continuer avec --continue ou reprendre avec --resume <id>",
+    "Centre des sessions (ninsaba sessions) : liste, renommer, corbeille, restaurer depuis la corbeille, rechercher, filtrer",
+    "Mémoire : un MEMORY.md écrit à la main et une note automatique à la fin de la session",
+    "Nouvel essai automatique, avec un indicateur visible",
+    "Interface en hongrois et en anglais",
+    "La première version est pour Linux, avec Python 3"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AMARA.ZONE",
+    "url": "https://amara.zone/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body class="products-page ninsaba-page">
+<header class="site-header products-header">
+<a aria-label="Accueil AMARA.ZONE" class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a>
+<nav aria-label="Navigation principale"><a href="index.html#vilag">Monde</a><a href="models.html">Systèmes d’IA</a><a href="agents.html">Assistants</a><details class="products-menu active"><summary>Produits</summary><ul><li><a href="products.html">E.N.K.I.R.™</a></li><li><a href="ninsaba.html" aria-current="page">Ninsaba</a></li></ul></details><a href="community.html">Communauté</a><a href="blog.html">Journal</a><a href="amara.html">Amara</a><a href="faq.html">FAQ</a></nav>
+<details class="language-menu"><summary aria-label="Langue : Français" class="language">FR</summary><ul><li><a href="../ninsaba.html" hreflang="hu" lang="hu">Magyar</a></li><li><a href="../en/ninsaba.html" hreflang="en" lang="en">English</a></li><li><a href="../de/ninsaba.html" hreflang="de" lang="de">Deutsch</a></li><li><a aria-current="page" href="ninsaba.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/ninsaba.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/ninsaba.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pt/ninsaba.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../ru/ninsaba.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../tr/ninsaba.html" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="../id/ninsaba.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../ja/ninsaba.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/ninsaba.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../zh/ninsaba.html" hreflang="zh" lang="zh">简体中文</a></li></ul></details>
+</header>
+    <main>
+      <section class="product-hero">
+        <div
+          class="ninsaba-hero-art"
+          role="img"
+          aria-label="Signe d’obsidienne à géométrie de cercles dorés"
+        ></div>
+        <div class="product-hero-inner container">
+          <div class="product-copy">
+            <p class="eyebrow"><span></span> Deuxième produit</p>
+            <h1>Ninsaba</h1>
+            <p class="product-acronym-line">Un CLI de codage économe et indépendant du fournisseur</p>
+            <p class="product-tagline">Un terminal, n’importe quel modèle.</p>
+            <p class="product-lead">
+              Vous choisissez le fournisseur, le programme économise les tokens.
+            </p>
+            <ul class="product-signals">
+              <li>Open source (MIT)</li>
+              <li>Indépendant du fournisseur</li>
+              <li>Tourne sur votre propre machine</li>
+            </ul>
+            <a class="section-purchase-cta hero-purchase-cta" href="#download">Télécharger et installer</a>
+            <p class="hero-setup-note">La première version est pour Linux (Python 3). Au premier lancement, vous indiquez le fournisseur, la clé, l’adresse et le modèle.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="what-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> Qu’est-ce que c’est ?</p>
+            <h2 id="what-title">Un assistant de codage en ligne de commande, sur votre propre machine.</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba est un assistant de codage en ligne de commande open source (MIT). Il n’est lié à aucun modèle ni à aucun fournisseur : au premier lancement, vous choisissez quelle API compatible OpenAI il utilise (OpenAI, DeepSeek, Groq, OpenRouter, ou Ollama / LM Studio en local), et vous donnez la clé, l’adresse et le nom du modèle. Le programme tourne sur votre propre machine, avec votre propre clé API.
+            </p>
+            <ul class="product-proof-points">
+              <li>Tout fournisseur compatible OpenAI</li>
+              <li>Sur votre propre machine, avec votre propre clé API</li>
+              <li>Open source, licence MIT</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-showcase" aria-labelledby="screen-title">
+        <div class="container">
+          <div class="work-showcase-heading">
+            <div>
+              <p class="eyebrow"><span></span> Écran d’accueil</p>
+              <h2 id="screen-title">Voilà à quoi ça ressemble au lancement.</h2>
+            </div>
+            <p>
+              Ninsaba tourne dans le terminal. Dans l’en-tête vous voyez le modèle, le dossier de travail et le mode de permission ; en dessous, les commandes et la conversation.
+            </p>
+          </div>
+          <figure class="work-showcase-single">
+            <button
+              class="work-showcase-zoom"
+              type="button"
+              data-platform-art="assets/ninsaba-screen-chat-v1.png"
+              data-platform-art-alt="L’écran d’accueil de Ninsaba dans une fenêtre de terminal : le signe, la version, le modèle, le dossier de travail et le message d’accueil"
+              aria-label="Agrandir l’image"
+            >
+              <img
+                src="assets/ninsaba-screen-chat-v1.png"
+                alt="L’écran d’accueil de Ninsaba dans une fenêtre de terminal : le signe, la version, le modèle, le dossier de travail et le message d’accueil"
+              />
+              <span class="work-showcase-zoom-hint" aria-hidden="true">⌕ Agrandir l’image</span>
+            </button>
+            <figcaption>
+              <strong>En action.</strong>
+              <p>
+                L’écran d’accueil : le signe, la version, le modèle, le dossier de travail, le mode de permission et l’identifiant de session. En dessous, les commandes disponibles et le message d’accueil.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="product-details container" aria-labelledby="features-title">
+        <div>
+          <p class="eyebrow violet"><span></span> Que sait-il faire ?</p>
+          <h2 id="features-title">Ce qu’il sait faire en ligne de commande.</h2>
+        </div>
+        <div class="details-list">
+          <article>
+            <span>→</span>
+            <h3>Conversation en ligne de commande</h3>
+            <p>Avec des réponses au fil de l’eau.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Outils</h3>
+            <p>
+              Lire, écrire et modifier des fichiers ; lister un dossier ; chercher ; exécuter des commandes. Les commandes longues peuvent aussi tourner en arrière-plan.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Garde de permission</h3>
+            <p>
+              En mode « ask », chaque étape qui modifie demande d’abord (une fois / toujours dans cette session / toujours / non) ; en mode « full », tout s’exécute sans demander.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Journal de session</h3>
+            <p>
+              Chaque conversation est enregistrée ; elle peut être continuée (<code>--continue</code>) ou reprise (<code>--resume &lt;id&gt;</code>).
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Centre des sessions</h3>
+            <p>
+              Avec la commande <code>ninsaba sessions</code> : liste, renommer, corbeille, restaurer depuis la corbeille, rechercher, filtrer.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Mémoire</h3>
+            <p>
+              Un MEMORY.md écrit à la main, et une note automatique à la fin de la session.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Erreur et latence</h3>
+            <p>Nouvel essai automatique, avec un indicateur visible.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Interface en hongrois et en anglais</h3>
+            <p>Suit la langue de votre machine.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Première version</h3>
+            <p>Pour Linux, avec Python 3.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="product-overview" aria-labelledby="saving-title">
+        <div class="container product-overview-layout">
+          <div>
+            <p class="eyebrow violet"><span></span> Économe</p>
+            <h2 id="saving-title">Il économise les tokens.</h2>
+          </div>
+          <div class="product-overview-copy">
+            <p>
+              Le début de la conversation reste inchangé, le cache du fournisseur le réutilise donc (moins cher) ; la compaction par résumé seulement à la limite. Après chaque réponse, il affiche les tokens et, aux prix indiqués, le coût estimé.
+            </p>
+            <div class="product-overview-points">
+              <article>
+                <strong>Début de conversation inchangé</strong>
+                <span
+                  >Le début de la conversation reste inchangé à chaque tour.</span
+                >
+              </article>
+              <article>
+                <strong>Cache</strong>
+                <span
+                  >Le cache du fournisseur le réutilise ainsi : moins cher.</span
+                >
+              </article>
+              <article>
+                <strong>Compaction à la limite</strong>
+                <span
+                  >Compaction par résumé seulement à la limite, au plus une fois par tour.</span
+                >
+              </article>
+              <article>
+                <strong>Compteur de tokens et de coût</strong>
+                <span
+                  >Après chaque réponse, il affiche les tokens et, aux prix indiqués, le coût estimé.</span
+                >
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="name-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> Le nom</p>
+            <h2 id="name-title">Nisaba, la déesse de l’écriture et des scribes.</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba fait écho à la Nisaba sumérienne : elle est la déesse de l’écriture et des scribes. Son nom était écrit avec le signe cunéiforme NAGA (<img
+                class="ninsaba-naga"
+                src="assets/ninsaba-naga.png"
+                alt="Signe cunéiforme NAGA"
+                width="462"
+                height="319"
+              />) — c’est l’emblème doré du programme.
+            </p>
+            <p>
+              L’origine du nom est discutée ; l’explication qui le fait venir du mot « nin » n’est pas prouvée.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="install-section" id="download" aria-labelledby="download-title">
+        <div class="container">
+          <div class="install-heading">
+            <div>
+              <p class="eyebrow"><span></span> Open source et téléchargement</p>
+              <h2 id="download-title">Source sur GitHub, sous licence MIT.</h2>
+            </div>
+            <p>
+              Ninsaba est open source : tout le code source est disponible sur GitHub, sous licence MIT. Vous pouvez télécharger la source, ou l’ensemble en ZIP — le ZIP est l’archive automatique de GitHub.
+            </p>
+          </div>
+          <div class="ninsaba-download-actions">
+            <a
+              class="section-purchase-cta"
+              href="https://github.com/rizanerich-ship-it/ninsaba"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Source sur GitHub</a
+            >
+            <a
+              class="section-purchase-cta secondary"
+              href="https://github.com/rizanerich-ship-it/ninsaba/archive/refs/heads/main.zip"
+              >Télécharger (ZIP)</a
+            >
+          </div>
+          <div class="terminal-grid ninsaba-install-grid">
+            <article class="terminal-card linux">
+              <header>
+                <span class="platform-glyph">&gt;_</span>
+                <div><strong>Linux</strong><small>Python 3</small></div>
+                <span class="terminal-example">Installation</span
+                ><span class="terminal-status">01</span>
+              </header>
+              <div class="terminal-screen">
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>git clone https://github.com/rizanerich-ship-it/ninsaba.git</code>
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>cd ninsaba</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>python3 -m venv .venv</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>.venv/bin/pip install .</code>
+                <p class="terminal-comment">
+                  # Pour que le mot ninsaba marche de partout (~/.local/bin doit être dans le PATH)
+                </p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ln -s "$PWD/.venv/bin/ninsaba" ~/.local/bin/ninsaba</code>
+                <p class="terminal-comment"># Lancer</p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ninsaba</code>
+              </div>
+              <footer>
+                <p>
+                  Assurez-vous que <code>~/.local/bin</code> est dans le PATH. Ou :
+                  <code>pipx install .</code> — ensuite, le mot
+                  <code>ninsaba</code> marche de partout.
+                </p>
+                <button
+                  class="copy-command"
+                  data-copy="git clone https://github.com/rizanerich-ship-it/ninsaba.git&#10;cd ninsaba&#10;python3 -m venv .venv&#10;.venv/bin/pip install .&#10;ln -s &quot;$PWD/.venv/bin/ninsaba&quot; ~/.local/bin/ninsaba&#10;ninsaba"
+                  type="button"
+                >
+                  Copier les commandes
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+      <dialog
+        class="platform-art-lightbox"
+        data-platform-art-lightbox
+        aria-label="Illustration agrandie"
+      >
+        <button
+          type="button"
+          class="platform-art-lightbox-close"
+          data-platform-art-close
+          aria-label="Fermer"
+        >
+          ×</button
+        ><img data-platform-art-image src="" alt="" />
+      </dialog>
+    </main>
+    <footer class="site-footer container" id="footer"><a class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a><p>Contact : <a href="mailto:hello@amara.zone">hello@amara.zone</a> · <a href="../en/privacy.html">Confidentialité</a></p><p class="translation-disclaimer">Traduction produite par des contributeurs IA, sans relecture par des locuteurs natifs. Envoyez vos suggestions de correction via nos réseaux sociaux.</p><p class="copyright">© 2026 AMARA.ZONE</p></footer>
+    <script>
+      document.querySelectorAll(".copy-command").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const command = button.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(command);
+          } catch {
+            const area = document.createElement("textarea");
+            area.value = command;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+          }
+          const original = button.textContent;
+          button.textContent = 'Copié';
+          setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      });
+
+      const platformArtLightbox = document.querySelector(
+        "[data-platform-art-lightbox]",
+      );
+      if (platformArtLightbox) {
+        const fullImage = platformArtLightbox.querySelector(
+          "[data-platform-art-image]",
+        );
+        document.querySelectorAll("[data-platform-art]").forEach((button) =>
+          button.addEventListener("click", () => {
+            fullImage.src = button.dataset.platformArt;
+            fullImage.alt = button.dataset.platformArtAlt;
+            platformArtLightbox.showModal();
+          }),
+        );
+        platformArtLightbox
+          .querySelector("[data-platform-art-close]")
+          .addEventListener("click", () => platformArtLightbox.close());
+        platformArtLightbox.addEventListener("click", (event) => {
+          if (event.target === platformArtLightbox) platformArtLightbox.close();
+        });
+        platformArtLightbox.addEventListener("close", () => {
+          fullImage.removeAttribute("src");
+        });
+      }
+    </script>
+  </body>
+</html>

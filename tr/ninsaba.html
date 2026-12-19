@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="Ninsaba açık kaynaklı (MIT) bir komut satırı kodlama asistanı: herhangi bir OpenAI uyumlu sağlayıcıyla, kendi makinenizde ve kendi API anahtarınızla çalışır. Bir terminal, herhangi bir model."/>
+<meta content="AMARA.ZONE" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="tr_TR" property="og:locale"/>
+<meta content="https://amara.zone/tr/ninsaba.html" property="og:url"/>
+<meta property="og:title" content="Ninsaba — tasarruflu, sağlayıcıdan bağımsız coding CLI"/>
+<meta property="og:description" content="Ninsaba açık kaynaklı (MIT) bir komut satırı kodlama asistanı: herhangi bir OpenAI uyumlu sağlayıcıyla, kendi makinenizde ve kendi API anahtarınızla çalışır. Bir terminal, herhangi bir model."/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta name="twitter:title" content="Ninsaba — tasarruflu, sağlayıcıdan bağımsız coding CLI"/>
+<meta name="twitter:description" content="Ninsaba açık kaynaklı (MIT) bir komut satırı kodlama asistanı: herhangi bir OpenAI uyumlu sağlayıcıyla, kendi makinenizde ve kendi API anahtarınızla çalışır. Bir terminal, herhangi bir model."/>
+<meta content="https://amara.zone/assets/ninsaba-hero-v1.png" name="twitter:image"/>
+<link href="https://amara.zone/ninsaba.html" hreflang="hu" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="en" rel="alternate"/>
+<link href="https://amara.zone/de/ninsaba.html" hreflang="de" rel="alternate"/>
+<link href="https://amara.zone/fr/ninsaba.html" hreflang="fr" rel="alternate"/>
+<link href="https://amara.zone/es/ninsaba.html" hreflang="es" rel="alternate"/>
+<link href="https://amara.zone/it/ninsaba.html" hreflang="it" rel="alternate"/>
+<link href="https://amara.zone/pt/ninsaba.html" hreflang="pt" rel="alternate"/>
+<link href="https://amara.zone/ru/ninsaba.html" hreflang="ru" rel="alternate"/>
+<link href="https://amara.zone/tr/ninsaba.html" hreflang="tr" rel="alternate"/>
+<link href="https://amara.zone/id/ninsaba.html" hreflang="id" rel="alternate"/>
+<link href="https://amara.zone/ja/ninsaba.html" hreflang="ja" rel="alternate"/>
+<link href="https://amara.zone/ko/ninsaba.html" hreflang="ko" rel="alternate"/>
+<link href="https://amara.zone/zh/ninsaba.html" hreflang="zh" rel="alternate"/>
+<link href="https://amara.zone/en/ninsaba.html" hreflang="x-default" rel="alternate"/>
+<link rel="canonical" href="https://amara.zone/tr/ninsaba.html" />
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>Ninsaba — tasarruflu, sağlayıcıdan bağımsız coding CLI</title>
+<link href="../styles.css?v=20261108a" rel="stylesheet"/>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b3c65a42-9f71-4806-b575-8bb869f5ebea"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ninsaba",
+  "keywords": "Ninsaba, coding CLI, komut satırı kodlama asistanı, OpenAI uyumlu API, DeepSeek, Ollama, LM Studio, açık kaynak, MIT",
+  "description": "Ninsaba açık kaynaklı (MIT) bir komut satırı kodlama asistanı: herhangi bir OpenAI uyumlu sağlayıcıyla, kendi makinenizde ve kendi API anahtarınızla çalışır. Bir terminal, herhangi bir model.",
+  "url": "https://amara.zone/tr/ninsaba.html",
+  "inLanguage": "tr",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux",
+  "softwareVersion": "0.1.0",
+  "image": "https://amara.zone/assets/ninsaba-hero-v1.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/rizanerich-ship-it/ninsaba",
+  "featureList": [
+    "OpenAI uyumlu sağlayıcılar: OpenAI, DeepSeek, Groq, OpenRouter, yerel Ollama veya LM Studio",
+    "Komut satırında akış halinde gelen yanıtlarla sohbet",
+    "Araçlar: dosya okuma, yazma, değiştirme; klasör listeleme; arama; komut çalıştırma, uzun komutlar arka planda da çalışabilir",
+    "İzin kapısı: ask modunda her değiştirici adım önce sorar; full modunda her şey sormadan çalışır",
+    "Oturum günlüğü: --continue ile devam, --resume <id> ile geri dönme",
+    "Oturum merkezi (ninsaba sessions): liste, ad değiştirme, çöp kutusu, çöpten geri alma, arama, filtreleme",
+    "Hafıza: elle yazılmış MEMORY.md ve oturum sonunda otomatik not",
+    "Görünür göstergeli otomatik yeniden deneme",
+    "Macarca ve İngilizce arayüz",
+    "İlk sürüm Linux için, Python 3 ile"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AMARA.ZONE",
+    "url": "https://amara.zone/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body class="products-page ninsaba-page">
+<header class="site-header products-header">
+<a aria-label="AMARA.ZONE Ana Sayfa" class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a>
+<nav aria-label="Ana gezinme"><a href="index.html#vilag">Dünya</a><a href="models.html">YZ sistemleri</a><a href="agents.html">Asistanlar</a><details class="products-menu active"><summary>Ürünler</summary><ul><li><a href="products.html">E.N.K.I.R.™</a></li><li><a href="ninsaba.html" aria-current="page">Ninsaba</a></li></ul></details><a href="community.html">Topluluk</a><a href="blog.html">Günlük</a><a href="amara.html">Amara</a><a href="faq.html">Sık sorulan sorular</a></nav>
+<details class="language-menu"><summary aria-label="Dil: Türkçe" class="language">TR</summary><ul><li><a href="../ninsaba.html" hreflang="hu" lang="hu">Magyar</a></li><li><a href="../en/ninsaba.html" hreflang="en" lang="en">English</a></li><li><a href="../de/ninsaba.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/ninsaba.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/ninsaba.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/ninsaba.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pt/ninsaba.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../ru/ninsaba.html" hreflang="ru" lang="ru">Русский</a></li><li><a aria-current="page" href="ninsaba.html" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="../id/ninsaba.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../ja/ninsaba.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/ninsaba.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../zh/ninsaba.html" hreflang="zh" lang="zh">简体中文</a></li></ul></details>
+</header>
+    <main>
+      <section class="product-hero">
+        <div
+          class="ninsaba-hero-art"
+          role="img"
+          aria-label="Altın daire geometrili obsidyen işaret"
+        ></div>
+        <div class="product-hero-inner container">
+          <div class="product-copy">
+            <p class="eyebrow"><span></span> İkinci ürün</p>
+            <h1>Ninsaba</h1>
+            <p class="product-acronym-line">Tasarruflu, sağlayıcıdan bağımsız coding CLI</p>
+            <p class="product-tagline">Bir terminal, herhangi bir model.</p>
+            <p class="product-lead">
+              Sağlayıcıyı siz seçersiniz, program tokenlerden tasarruf eder.
+            </p>
+            <ul class="product-signals">
+              <li>Açık kaynak (MIT)</li>
+              <li>Sağlayıcıdan bağımsız</li>
+              <li>Kendi makinenizde çalışır</li>
+            </ul>
+            <a class="section-purchase-cta hero-purchase-cta" href="#download">İndir ve kur</a>
+            <p class="hero-setup-note">İlk sürüm Linux için (Python 3). İlk açılışta sağlayıcıyı, anahtarı, adresi ve modeli siz girersiniz.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="what-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> Bu nedir?</p>
+            <h2 id="what-title">Komut satırında bir kodlama asistanı, kendi makinenizde.</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba açık kaynaklı (MIT) bir komut satırı kodlama asistanıdır. Tek bir modele veya sağlayıcıya bağlı değildir: ilk açılışta hangi OpenAI uyumlu API'yi kullanacağını siz seçersiniz (OpenAI, DeepSeek, Groq, OpenRouter veya yerel Ollama / LM Studio) ve anahtarı, adresi, model adını siz verirsiniz. Program kendi makinenizde, kendi API anahtarınızla çalışır.
+            </p>
+            <ul class="product-proof-points">
+              <li>OpenAI uyumlu herhangi bir sağlayıcı</li>
+              <li>Kendi makinenizde, kendi API anahtarınızla</li>
+              <li>Açık kaynak, MIT lisansı</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-showcase" aria-labelledby="screen-title">
+        <div class="container">
+          <div class="work-showcase-heading">
+            <div>
+              <p class="eyebrow"><span></span> Başlangıç ekranı</p>
+              <h2 id="screen-title">Açılışta böyle görünür.</h2>
+            </div>
+            <p>
+              Ninsaba terminalde çalışır. Başlıkta modeli, çalışma klasörünü ve izin modunu görürsünüz; altında komutlar ve sohbet.
+            </p>
+          </div>
+          <figure class="work-showcase-single">
+            <button
+              class="work-showcase-zoom"
+              type="button"
+              data-platform-art="assets/ninsaba-screen-chat-v1.png"
+              data-platform-art-alt="Ninsaba&#x27;nın başlangıç ekranı bir terminal penceresinde: işaret, sürüm, model, çalışma klasörü ve karşılama"
+              aria-label="Görseli büyüt"
+            >
+              <img
+                src="assets/ninsaba-screen-chat-v1.png"
+                alt="Ninsaba&#x27;nın başlangıç ekranı bir terminal penceresinde: işaret, sürüm, model, çalışma klasörü ve karşılama"
+              />
+              <span class="work-showcase-zoom-hint" aria-hidden="true">⌕ Görseli büyüt</span>
+            </button>
+            <figcaption>
+              <strong>Çalışırken.</strong>
+              <p>
+                Başlangıç ekranı: işaret, sürüm, model, çalışma klasörü, izin modu ve oturum kimliği. Altında kullanılabilir komutlar ve karşılama.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="product-details container" aria-labelledby="features-title">
+        <div>
+          <p class="eyebrow violet"><span></span> Neler yapabilir?</p>
+          <h2 id="features-title">Komut satırında neler yapabilir.</h2>
+        </div>
+        <div class="details-list">
+          <article>
+            <span>→</span>
+            <h3>Komut satırında sohbet</h3>
+            <p>Akış halinde gelen yanıtlarla.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Araçlar</h3>
+            <p>
+              Dosya okuma, yazma, değiştirme; klasör listeleme; arama; komut çalıştırma. Uzun komutlar arka planda da çalışabilir.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>İzin kapısı</h3>
+            <p>
+              ask modunda her değiştirici adım önce sorar (bir kez / bu oturumda her zaman / her zaman / hayır); full modunda her şey sormadan çalışır.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Oturum günlüğü</h3>
+            <p>
+              Her sohbet kaydedilir; devam ettirilebilir (<code>--continue</code>) veya geri alınabilir (<code>--resume &lt;id&gt;</code>).
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Oturum merkezi</h3>
+            <p>
+               <code>ninsaba sessions</code> komutuyla: liste, ad değiştirme, çöp kutusu, çöpten geri alma, arama, filtreleme.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Hafıza</h3>
+            <p>
+              Elle yazılmış MEMORY.md ve oturum sonunda otomatik not.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Hata ve gecikme</h3>
+            <p>Görünür göstergeli otomatik yeniden deneme.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Macarca ve İngilizce arayüz</h3>
+            <p>Makinenizin dilini izler.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>İlk sürüm</h3>
+            <p>Linux için, Python 3 ile.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="product-overview" aria-labelledby="saving-title">
+        <div class="container product-overview-layout">
+          <div>
+            <p class="eyebrow violet"><span></span> Tasarruflu</p>
+            <h2 id="saving-title">Tokenlerden tasarruf eder.</h2>
+          </div>
+          <div class="product-overview-copy">
+            <p>
+              Sohbetin başı değişmeden kalır, böylece sağlayıcının önbelleği onu yeniden kullanır (daha ucuz); özetle sıkıştırma yalnızca sınırda. Her yanıttan sonra tokenleri ve verilen fiyatlarla tahmini maliyeti yazar.
+            </p>
+            <div class="product-overview-points">
+              <article>
+                <strong>Değişmeyen sohbet başı</strong>
+                <span
+                  >Sohbetin başı her turda değişmeden kalır.</span
+                >
+              </article>
+              <article>
+                <strong>Önbellek</strong>
+                <span
+                  >Sağlayıcının önbelleği onu böyle yeniden kullanır: daha ucuz.</span
+                >
+              </article>
+              <article>
+                <strong>Sınırda sıkıştırma</strong>
+                <span
+                  >Özetle sıkıştırma yalnızca sınırda, tur başına en fazla bir kez.</span
+                >
+              </article>
+              <article>
+                <strong>Token ve maliyet ölçer</strong>
+                <span
+                  >Her yanıttan sonra tokenleri ve verilen fiyatlarla tahmini maliyeti yazar.</span
+                >
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="name-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> Ad</p>
+            <h2 id="name-title">Nisaba, yazının ve kâtiplerin tanrıçası.</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              Ninsaba, Sümer Nisaba'sına gönderme yapar: o, yazının ve kâtiplerin tanrıçasıdır. Adı NAGA çivi yazısı işaretiyle yazılırdı (<img
+                class="ninsaba-naga"
+                src="assets/ninsaba-naga.png"
+                alt="NAGA çivi yazısı işareti"
+                width="462"
+                height="319"
+              />) — bu, programın altın armasıdır.
+            </p>
+            <p>
+              Adın kökeni tartışmalıdır; „nin” sözcüğünden geldiği açıklaması kanıtlanmış değildir.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="install-section" id="download" aria-labelledby="download-title">
+        <div class="container">
+          <div class="install-heading">
+            <div>
+              <p class="eyebrow"><span></span> Açık kaynak ve indirme</p>
+              <h2 id="download-title">Kaynak kod GitHub'da, MIT lisansıyla.</h2>
+            </div>
+            <p>
+              Ninsaba açık kaynaktır: tam kaynak kodu GitHub'da, MIT lisansıyla bulunur. Kaynağı indirebilir ya da tek bir ZIP olarak alabilirsiniz — ZIP, GitHub'ın otomatik paketidir.
+            </p>
+          </div>
+          <div class="ninsaba-download-actions">
+            <a
+              class="section-purchase-cta"
+              href="https://github.com/rizanerich-ship-it/ninsaba"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub'da kaynak</a
+            >
+            <a
+              class="section-purchase-cta secondary"
+              href="https://github.com/rizanerich-ship-it/ninsaba/archive/refs/heads/main.zip"
+              >İndir (ZIP)</a
+            >
+          </div>
+          <div class="terminal-grid ninsaba-install-grid">
+            <article class="terminal-card linux">
+              <header>
+                <span class="platform-glyph">&gt;_</span>
+                <div><strong>Linux</strong><small>Python 3</small></div>
+                <span class="terminal-example">Kurulum</span
+                ><span class="terminal-status">01</span>
+              </header>
+              <div class="terminal-screen">
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>git clone https://github.com/rizanerich-ship-it/ninsaba.git</code>
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>cd ninsaba</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>python3 -m venv .venv</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>.venv/bin/pip install .</code>
+                <p class="terminal-comment">
+                  # ninsaba sözcüğünün her yerden çalışması için (~/.local/bin PATH'te olsun)
+                </p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ln -s "$PWD/.venv/bin/ninsaba" ~/.local/bin/ninsaba</code>
+                <p class="terminal-comment"># Başlat</p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ninsaba</code>
+              </div>
+              <footer>
+                <p>
+                   <code>~/.local/bin</code> PATH'te olsun. Vagy:
+                  <code>pipx install .</code> — sonra her yerden
+                  <code>ninsaba</code> sözcüğü yeterli.
+                </p>
+                <button
+                  class="copy-command"
+                  data-copy="git clone https://github.com/rizanerich-ship-it/ninsaba.git&#10;cd ninsaba&#10;python3 -m venv .venv&#10;.venv/bin/pip install .&#10;ln -s &quot;$PWD/.venv/bin/ninsaba&quot; ~/.local/bin/ninsaba&#10;ninsaba"
+                  type="button"
+                >
+                  Komutları kopyala
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+      <dialog
+        class="platform-art-lightbox"
+        data-platform-art-lightbox
+        aria-label="Büyütülmüş illüstrasyon"
+      >
+        <button
+          type="button"
+          class="platform-art-lightbox-close"
+          data-platform-art-close
+          aria-label="Kapat"
+        >
+          ×</button
+        ><img data-platform-art-image src="" alt="" />
+      </dialog>
+    </main>
+    <footer class="site-footer container" id="footer"><a class="brand" href="index.html"><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a><p>İletişim: <a href="mailto:hello@amara.zone">hello@amara.zone</a> · <a href="../en/privacy.html">Gizlilik</a></p><p class="translation-disclaimer">Bu çeviri yapay zeka katkıcıları tarafından üretilmiş olup ana dil denetiminden geçmemiştir. Düzeltme önerilerinizi sosyal medya hesaplarımızdan iletebilirsiniz.</p><p class="copyright">© 2026 AMARA.ZONE</p></footer>
+    <script>
+      document.querySelectorAll(".copy-command").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const command = button.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(command);
+          } catch {
+            const area = document.createElement("textarea");
+            area.value = command;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+          }
+          const original = button.textContent;
+          button.textContent = 'Kopyalandı';
+          setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      });
+
+      const platformArtLightbox = document.querySelector(
+        "[data-platform-art-lightbox]",
+      );
+      if (platformArtLightbox) {
+        const fullImage = platformArtLightbox.querySelector(
+          "[data-platform-art-image]",
+        );
+        document.querySelectorAll("[data-platform-art]").forEach((button) =>
+          button.addEventListener("click", () => {
+            fullImage.src = button.dataset.platformArt;
+            fullImage.alt = button.dataset.platformArtAlt;
+            platformArtLightbox.showModal();
+          }),
+        );
+        platformArtLightbox
+          .querySelector("[data-platform-art-close]")
+          .addEventListener("click", () => platformArtLightbox.close());
+        platformArtLightbox.addEventListener("click", (event) => {
+          if (event.target === platformArtLightbox) platformArtLightbox.close();
+        });
+        platformArtLightbox.addEventListener("close", () => {
+          fullImage.removeAttribute("src");
+        });
+      }
+    </script>
+  </body>
+</html>
