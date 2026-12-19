@@ -352,3 +352,14 @@
 .liability-link { display:block; margin-top:12px; font-size:13px; }
 .liability-link a { color:#c7bbff; text-decoration:underline; text-underline-offset:3px; }
 .liability-link a:hover { color:#fff; }
+
+/* Ninsaba termékoldal (2026-12-19): az obszidián jel a hero jobb oldalán, a szöveg a bal oldali üres részen. */
+.ninsaba-hero-art { position:absolute; z-index:-2; inset:0; pointer-events:none; background:#0a1322 url('assets/ninsaba-hero-v1.png') right center/auto 100% no-repeat; }
+.ninsaba-page .product-details { padding-bottom:115px; }
+.ninsaba-page .details-list code { padding:1px 5px; border-radius:3px; background:#e8e4f5; color:#3d3560; font:12px 'DM Mono'; }
+.ninsaba-download-actions { display:flex; flex-wrap:wrap; gap:12px; margin:32px 0 30px; }
+.ninsaba-download-actions .section-purchase-cta.secondary { border-color:#51468c; color:#d5cdff; background:transparent; }
+.ninsaba-download-actions .section-purchase-cta.secondary:hover,.ninsaba-download-actions .section-purchase-cta.secondary:focus-visible { border-color:#8f7ee8; color:#fff; background:#2a2450; }
+.ninsaba-install-grid { grid-template-columns:1fr; max-width:860px; }
+@media (max-width:760px) { .ninsaba-hero-art { background-position:70% center; opacity:.68; } .ninsaba-install-grid { max-width:none; } .ninsaba-download-actions .section-purchase-cta { flex:1 1 auto; } }
+@media (max-width:760px) { .ninsaba-page .product-hero-inner { width:min(100% - 38px,1180px); } }

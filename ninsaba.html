@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A Ninsaba nyílt kódú (MIT) parancssori kódoló asszisztens: bármely OpenAI-kompatibilis szolgáltatóval működik, a saját gépeden és a saját API-kulcsoddal. Egy terminál, bármelyik modell."
+    />
+    <meta property="og:site_name" content="AMARA.ZONE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:url" content="https://amara.zone/ninsaba.html" />
+    <meta
+      property="og:title"
+      content="Ninsaba — takarékos, szolgáltató-független coding CLI"
+    />
+    <meta
+      property="og:description"
+      content="A Ninsaba nyílt kódú (MIT) parancssori kódoló asszisztens: bármely OpenAI-kompatibilis szolgáltatóval működik, a saját gépeden és a saját API-kulcsoddal. Egy terminál, bármelyik modell."
+    />
+    <meta
+      property="og:image"
+      content="https://amara.zone/assets/ninsaba-hero-v1.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Ninsaba — takarékos, szolgáltató-független coding CLI"
+    />
+    <meta
+      name="twitter:description"
+      content="A Ninsaba nyílt kódú (MIT) parancssori kódoló asszisztens: bármely OpenAI-kompatibilis szolgáltatóval működik, a saját gépeden és a saját API-kulcsoddal. Egy terminál, bármelyik modell."
+    />
+    <meta
+      name="twitter:image"
+      content="https://amara.zone/assets/ninsaba-hero-v1.png"
+    />
+    <link rel="canonical" href="https://amara.zone/ninsaba.html" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <title>Ninsaba — takarékos, szolgáltató-független coding CLI</title>
+    <link rel="stylesheet" href="styles.css?v=20261108a" />
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="b3c65a42-9f71-4806-b575-8bb869f5ebea"
+    ></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ninsaba",
+  "keywords": "Ninsaba, coding CLI, parancssori kódoló asszisztens, OpenAI-kompatibilis API, DeepSeek, Ollama, LM Studio, nyílt kód, MIT",
+  "description": "A Ninsaba nyílt kódú (MIT) parancssori kódoló asszisztens: bármely OpenAI-kompatibilis szolgáltatóval működik, a saját gépeden és a saját API-kulcsoddal. Egy terminál, bármelyik modell.",
+  "url": "https://amara.zone/ninsaba.html",
+  "inLanguage": "hu",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux",
+  "softwareVersion": "0.1.0",
+  "image": "https://amara.zone/assets/ninsaba-hero-v1.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/rizanerich-ship-it/ninsaba",
+  "featureList": [
+    "OpenAI-kompatibilis szolgáltatók: OpenAI, DeepSeek, Groq, OpenRouter, helyi Ollama vagy LM Studio",
+    "Parancssori beszélgetés folyamatosan érkező válasszal",
+    "Eszközök: fájl olvasása, írása, módosítása; mappa listázása; keresés; parancsok futtatása, a hosszú parancs a háttérben is",
+    "Engedély-kapu: ask módban minden módosító lépés előbb kérdez, full módban minden kérdezés nélkül fut",
+    "Munkamenet-napló: folytatás --continue vagy --resume <id>",
+    "Munkamenet-központ (ninsaba sessions): lista, átnevezés, kuka, visszavétel, keresés, szűrés",
+    "Memória: kézzel írt MEMORY.md és automatikus jegyzet a munkamenet végén",
+    "Automatikus újrapróba látható jelzéssel",
+    "Magyar és angol felület",
+    "Az első kiadás Linuxra való, Python 3-mal"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AMARA.ZONE",
+    "url": "https://amara.zone/"
+  },
+  "isAccessibleForFree": true
+}
+    </script>
+  </head>
+  <body class="products-page ninsaba-page">
+    <header class="site-header products-header">
+      <a class="brand" href="index.html" aria-label="AMARA.ZONE főoldal"
+        ><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a
+      >
+      <nav aria-label="Fő navigáció">
+        <a href="index.html#vilag">Világ</a
+        ><a href="models.html">AI rendszerek</a
+        ><a href="agents.html">Asszisztensek</a
+        ><details class="products-menu active"><summary>Termékek</summary><ul><li><a href="products.html">E.N.K.I.R.™</a></li><li><a href="ninsaba.html" aria-current="page">Ninsaba</a></li></ul></details><a href="community.html">Közösség</a><a href="blog.html">Napló</a
+        ><a href="amara.html">Amara</a><a href="faq.html">GYIK</a>
+      </nav>
+      <details class="language-menu">
+        <summary class="language" aria-label="Nyelv: Magyar">HU</summary>
+        <ul>
+          <li>
+            <a href="ninsaba.html" hreflang="hu" lang="hu" aria-current="page"
+              >Magyar</a
+            >
+          </li>
+          <li>
+            <a href="en/ninsaba.html" hreflang="en" lang="en">English</a>
+          </li>
+          <li>
+            <a href="de/ninsaba.html" hreflang="de" lang="de">Deutsch</a>
+          </li>
+          <li>
+            <a href="fr/ninsaba.html" hreflang="fr" lang="fr">Français</a>
+          </li>
+          <li>
+            <a href="es/ninsaba.html" hreflang="es" lang="es">Español</a>
+          </li>
+          <li>
+            <a href="it/ninsaba.html" hreflang="it" lang="it">Italiano</a>
+          </li>
+          <li>
+            <a href="pt/ninsaba.html" hreflang="pt" lang="pt">Português</a>
+          </li>
+          <li>
+            <a href="ru/ninsaba.html" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><a href="tr/ninsaba.html" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li>
+            <a href="id/ninsaba.html" hreflang="id" lang="id"
+              >Bahasa Indonesia</a
+            >
+          </li>
+          <li><a href="ja/ninsaba.html" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="ko/ninsaba.html" hreflang="ko" lang="ko">한국어</a></li>
+          <li>
+            <a href="zh/ninsaba.html" hreflang="zh" lang="zh">简体中文</a>
+          </li>
+        </ul>
+      </details>
+    </header>
+    <main>
+      <section class="product-hero">
+        <div
+          class="ninsaba-hero-art"
+          role="img"
+          aria-label="Obszidián jel arany körgeometriával"
+        ></div>
+        <div class="product-hero-inner container">
+          <div class="product-copy">
+            <p class="eyebrow"><span></span> Második termék</p>
+            <h1>Ninsaba</h1>
+            <p class="product-acronym-line">Takarékos, szolgáltató-független coding CLI</p>
+            <p class="product-tagline">Egy terminál, bármelyik modell.</p>
+            <p class="product-lead">
+              Te választod a szolgáltatót, a program a tokenekkel spórol.
+            </p>
+            <ul class="product-signals">
+              <li>Nyílt kódú (MIT)</li>
+              <li>Szolgáltatófüggetlen</li>
+              <li>A saját gépeden fut</li>
+            </ul>
+            <a class="section-purchase-cta hero-purchase-cta" href="#download">Letöltés és telepítés</a>
+            <p class="hero-setup-note">Az első kiadás Linuxra való (Python 3). Első indításkor megadod a szolgáltatót, a kulcsot, a címet és a modellt.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="what-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> Mi ez?</p>
+            <h2 id="what-title">Parancssori kódoló asszisztens, a saját gépeden.</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              A Ninsaba nyílt kódú (MIT), parancssori kódoló asszisztens. Nem
+              kötődik egyetlen modellhez vagy szolgáltatóhoz: az első indításkor
+              te választod ki, melyik OpenAI-kompatibilis API-t használja
+              (OpenAI, DeepSeek, Groq, OpenRouter, vagy helyi Ollama / LM
+              Studio), és te adod meg a kulcsot, a címet és a modell nevét. A
+              program a saját gépeden fut, a saját API-kulcsoddal.
+            </p>
+            <ul class="product-proof-points">
+              <li>Bármely OpenAI-kompatibilis szolgáltató</li>
+              <li>A saját gépeden, a saját API-kulcsoddal</li>
+              <li>Nyílt kódú, MIT licenc</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-showcase" aria-labelledby="screen-title">
+        <div class="container">
+          <div class="work-showcase-heading">
+            <div>
+              <p class="eyebrow"><span></span> Kezdőképernyő</p>
+              <h2 id="screen-title">Így néz ki induláskor.</h2>
+            </div>
+            <p>
+              A Ninsaba a terminálban fut. A fejlécben látod a modellt, a
+              munkakönyvtárat és az engedély-módot; alatta a parancsok és a
+              beszélgetés.
+            </p>
+          </div>
+          <figure class="work-showcase-single">
+            <button
+              class="work-showcase-zoom"
+              type="button"
+              data-platform-art="assets/ninsaba-screen-chat-v1.png"
+              data-platform-art-alt="A Ninsaba kezdőképernyője egy terminálablakban: a jel, a verzió, a modell, a munkakönyvtár és az üdvözlés"
+              aria-label="Kép nagyítása"
+            >
+              <img
+                src="assets/ninsaba-screen-chat-v1.png"
+                alt="A Ninsaba kezdőképernyője egy terminálablakban: a jel, a verzió, a modell, a munkakönyvtár és az üdvözlés"
+              />
+              <span class="work-showcase-zoom-hint" aria-hidden="true">⌕ Kép nagyítása</span>
+            </button>
+            <figcaption>
+              <strong>Működés közben.</strong>
+              <p>
+                A kezdőképernyő: a jel, a verzió, a modell, a munkakönyvtár, az
+                engedély-mód és a munkamenet azonosítója. Alatta a használható
+                parancsok és az üdvözlés.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="product-details container" aria-labelledby="features-title">
+        <div>
+          <p class="eyebrow violet"><span></span> Mit tud?</p>
+          <h2 id="features-title">Amit a parancssorban tud.</h2>
+        </div>
+        <div class="details-list">
+          <article>
+            <span>→</span>
+            <h3>Beszélgetés a parancssorban</h3>
+            <p>Folyamatosan érkező válasszal.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Eszközök</h3>
+            <p>
+              Fájl olvasása, írása, módosítása; mappa listázása; keresés;
+              parancsok futtatása. A hosszú parancs a háttérben is futhat.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Engedély-kapu</h3>
+            <p>
+              „ask” módban minden módosító lépés előbb kérdez (egyszer / mindig
+              ebben a munkamenetben / mindig / nem); „full” módban minden
+              kérdezés nélkül fut.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Munkamenet-napló</h3>
+            <p>
+              Minden beszélgetés mentődik; folytatható
+              (<code>--continue</code>) vagy visszavehető
+              (<code>--resume &lt;id&gt;</code>).
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Munkamenet-központ</h3>
+            <p>
+              A <code>ninsaba sessions</code> paranccsal: lista, átnevezés,
+              kuka, visszavétel a kukából, keresés, szűrés.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Memória</h3>
+            <p>
+              Kézzel írt MEMORY.md, és a munkamenet végén automatikus jegyzet.
+            </p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Hiba és késleltetés</h3>
+            <p>Automatikus újrapróba, látható jelzéssel.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Magyar és angol felület</h3>
+            <p>A géped nyelvét követi.</p>
+          </article>
+          <article>
+            <span>→</span>
+            <h3>Első kiadás</h3>
+            <p>Linuxra való, Python 3-mal.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="product-overview" aria-labelledby="saving-title">
+        <div class="container product-overview-layout">
+          <div>
+            <p class="eyebrow violet"><span></span> Takarékos</p>
+            <h2 id="saving-title">A tokenekkel spórol.</h2>
+          </div>
+          <div class="product-overview-copy">
+            <p>
+              A beszélgetés eleje változatlan marad, így a szolgáltató
+              gyorsítótára újrahasznosítja (olcsóbb); összefoglaló tömörítés
+              csak a határon. Minden válasz után kiírja a tokeneket, és megadott
+              áraknál a becsült költséget.
+            </p>
+            <div class="product-overview-points">
+              <article>
+                <strong>Változatlan előzmény-eleje</strong>
+                <span
+                  >A beszélgetés eleje minden körben változatlan marad.</span
+                >
+              </article>
+              <article>
+                <strong>Gyorsítótár</strong>
+                <span
+                  >A szolgáltató gyorsítótára így újrahasznosítja:
+                  olcsóbb.</span
+                >
+              </article>
+              <article>
+                <strong>Tömörítés a határon</strong>
+                <span
+                  >Összefoglaló tömörítés csak a határon, körönként legfeljebb
+                  egyszer.</span
+                >
+              </article>
+              <article>
+                <strong>Token- és költségmérő</strong>
+                <span
+                  >Minden válasz után kiírja a tokeneket, és megadott áraknál a
+                  becsült költséget.</span
+                >
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-origin" aria-labelledby="name-title">
+        <div class="container product-origin-layout">
+          <div>
+            <p class="eyebrow"><span></span> A név</p>
+            <h2 id="name-title">Nisaba, az írás és az írnokok istennője.</h2>
+          </div>
+          <div class="product-origin-copy">
+            <p>
+              A Ninsaba a sumér Nisaba nevére hajaz: ő az írás és az írnokok
+              istennője. A nevét a NAGA ékjellel (𒉀) írták — ez a program arany
+              jelvénye.
+            </p>
+            <p>
+              A név eredete vitatott; a magyarázat, hogy a „nin” szóból jönne,
+              nem bizonyított.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="install-section" id="download" aria-labelledby="download-title">
+        <div class="container">
+          <div class="install-heading">
+            <div>
+              <p class="eyebrow"><span></span> Nyílt kód és letöltés</p>
+              <h2 id="download-title">Forrás a GitHubon, MIT licenc alatt.</h2>
+            </div>
+            <p>
+              A Ninsaba nyílt kódú: a teljes forrás a GitHubon érhető el, MIT
+              licenc alatt. Letöltheted a forrást, vagy egyben ZIP-ben — a ZIP
+              a GitHub automatikus csomagja.
+            </p>
+          </div>
+          <div class="ninsaba-download-actions">
+            <a
+              class="section-purchase-cta"
+              href="https://github.com/rizanerich-ship-it/ninsaba"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Forrás a GitHubon</a
+            >
+            <a
+              class="section-purchase-cta secondary"
+              href="https://github.com/rizanerich-ship-it/ninsaba/archive/refs/heads/main.zip"
+              >Letöltés (ZIP)</a
+            >
+          </div>
+          <div class="terminal-grid ninsaba-install-grid">
+            <article class="terminal-card linux">
+              <header>
+                <span class="platform-glyph">&gt;_</span>
+                <div><strong>Linux</strong><small>Python 3</small></div>
+                <span class="terminal-example">Telepítés</span
+                ><span class="terminal-status">01</span>
+              </header>
+              <div class="terminal-screen">
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>git clone https://github.com/rizanerich-ship-it/ninsaba.git</code>
+                <p class="terminal-prompt"><span>user@linux</span>:<b>~</b> $</p>
+                <code>cd ninsaba</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>python3 -m venv .venv</code>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>.venv/bin/pip install .</code>
+                <p class="terminal-comment">
+                  # Hogy bárhonnan elég legyen a ninsaba szó (a ~/.local/bin
+                  legyen a PATH-ban)
+                </p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ln -s "$PWD/.venv/bin/ninsaba" ~/.local/bin/ninsaba</code>
+                <p class="terminal-comment"># Indítás</p>
+                <p class="terminal-prompt">
+                  <span>user@linux</span>:<b>~/ninsaba</b> $
+                </p>
+                <code>ninsaba</code>
+              </div>
+              <footer>
+                <p>
+                  A <code>~/.local/bin</code> legyen a PATH-ban. Vagy:
+                  <code>pipx install .</code> — utána bárhonnan elég a
+                  <code>ninsaba</code> szó.
+                </p>
+                <button
+                  class="copy-command"
+                  data-copy="git clone https://github.com/rizanerich-ship-it/ninsaba.git&#10;cd ninsaba&#10;python3 -m venv .venv&#10;.venv/bin/pip install .&#10;ln -s &quot;$PWD/.venv/bin/ninsaba&quot; ~/.local/bin/ninsaba&#10;ninsaba"
+                  type="button"
+                >
+                  Parancsok másolása
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+      <dialog
+        class="platform-art-lightbox"
+        data-platform-art-lightbox
+        aria-label="Kinagyított illusztráció"
+      >
+        <button
+          type="button"
+          class="platform-art-lightbox-close"
+          data-platform-art-close
+          aria-label="Bezárás"
+        >
+          ×</button
+        ><img data-platform-art-image src="" alt="" />
+      </dialog>
+    </main>
+    <footer id="footer" class="site-footer container">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">A</span>AMARA<span>.ZONE</span></a
+      >
+      <p>Kapcsolat: <a href="mailto:hello@amara.zone">hello@amara.zone</a> · <a href="privacy.html">Adatvédelem</a></p>
+      <p class="copyright">© 2026 AMARA.ZONE</p>
+    </footer>
+    <script>
+      document.querySelectorAll(".copy-command").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const command = button.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(command);
+          } catch {
+            const area = document.createElement("textarea");
+            area.value = command;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+          }
+          const original = button.textContent;
+          button.textContent = "Kimásolva";
+          setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      });
+
+      const platformArtLightbox = document.querySelector(
+        "[data-platform-art-lightbox]",
+      );
+      if (platformArtLightbox) {
+        const fullImage = platformArtLightbox.querySelector(
+          "[data-platform-art-image]",
+        );
+        document.querySelectorAll("[data-platform-art]").forEach((button) =>
+          button.addEventListener("click", () => {
+            fullImage.src = button.dataset.platformArt;
+            fullImage.alt = button.dataset.platformArtAlt;
+            platformArtLightbox.showModal();
+          }),
+        );
+        platformArtLightbox
+          .querySelector("[data-platform-art-close]")
+          .addEventListener("click", () => platformArtLightbox.close());
+        platformArtLightbox.addEventListener("click", (event) => {
+          if (event.target === platformArtLightbox) platformArtLightbox.close();
+        });
+        platformArtLightbox.addEventListener("close", () => {
+          fullImage.removeAttribute("src");
+        });
+      }
+    </script>
+  </body>
+</html>
