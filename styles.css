@@ -363,3 +363,4 @@
 .ninsaba-install-grid { grid-template-columns:1fr; max-width:860px; }
 @media (max-width:760px) { .ninsaba-hero-art { background-position:70% center; opacity:.68; } .ninsaba-install-grid { max-width:none; } .ninsaba-download-actions .section-purchase-cta { flex:1 1 auto; } }
 @media (max-width:760px) { .ninsaba-page .product-hero-inner { width:min(100% - 38px,1180px); } }
+.ninsaba-naga { display:inline-block; height:1.25em; width:auto; margin:0 .15em; vertical-align:-.22em; }
