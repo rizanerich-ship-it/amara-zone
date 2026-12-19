@@ -255,6 +255,22 @@
    A lista görgethető: ha több termék lesz, a sáv megjelenik. */
 .products-menu { position:relative; z-index:20; } .products-menu summary { display:flex; align-items:center; gap:6px; list-style:none; cursor:pointer; user-select:none; } .products-menu summary::-webkit-details-marker { display:none; } .products-menu summary::after { content:'▾'; font-size:9px; line-height:1; opacity:.7; } .products-menu[open] summary { color:#c7bcff; } .products-menu ul { position:absolute; left:0; top:calc(100% + 14px); margin:0; padding:6px; list-style:none; min-width:210px; max-height:min(60vh,300px); overflow-y:auto; overscroll-behavior:contain; background:#0d1526; border:1px solid rgba(255,255,255,.16); border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,.45); } .products-menu li a { display:block; padding:9px 13px; border-radius:9px; font:500 14px Manrope, sans-serif; color:#e8eaf0; white-space:nowrap; } .products-menu li a:hover, .products-menu li a:focus-visible { background:rgba(255,255,255,.08); color:white; } .products-menu li a[aria-current] { color:#c7bcff; }
 
+/* Mobil menü (☰): ≤760 px-en a <nav> rejtve van (nav { display:none }), ezért a fejlécben a nyelvválasztó mellett egy ugyanilyen <details> adja a menüt (JS nélkül, file:// alól is). Asztali gépen nem látszik. */
+.mobile-menu { display:none; }
+@media (max-width:760px) {
+  .site-header .brand { margin-right:auto; }
+  .mobile-menu { display:block; position:relative; z-index:20; margin-left:8px; }
+  .mobile-menu > summary { list-style:none; cursor:pointer; user-select:none; font:500 15px 'DM Mono'; line-height:1; border:1px solid rgba(255,255,255,.5); border-radius:18px; padding:6px 10px; color:#fff; }
+  .mobile-menu > summary::-webkit-details-marker { display:none; }
+  .mobile-menu[open] > summary { border-color:#c7bcff; color:#c7bcff; }
+  .mobile-menu > ul { position:absolute; right:0; top:calc(100% + 10px); margin:0; padding:6px; list-style:none; min-width:210px; max-height:min(70vh,520px); overflow-y:auto; overscroll-behavior:contain; background:#0d1526; border:1px solid rgba(255,255,255,.16); border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+  .mobile-menu a { display:block; padding:10px 13px; border-radius:9px; font:500 15px Manrope, sans-serif; color:#e8eaf0; white-space:nowrap; }
+  .mobile-menu a:hover, .mobile-menu a:focus-visible { background:rgba(255,255,255,.08); color:#fff; }
+  .mobile-menu a.active, .mobile-menu a[aria-current] { color:#c7bcff; }
+  .mobile-menu .mobile-group { display:block; padding:10px 13px 3px; font:500 10px 'DM Mono'; letter-spacing:.12em; text-transform:uppercase; color:#9aa3b5; }
+  .mobile-menu ul ul { margin:0; padding:0; list-style:none; }
+}
+
 /* CJK pages only (ja, zh, ko): the tight negative letter-spacing of the headings is tuned for Latin letters and squeezes CJK glyphs together. These rules match nothing on the other languages, so the approved pages do not move. */
 :is(:lang(ja),:lang(zh),:lang(ko)) :is(h1,h2,h3,strong,.eyebrow) { letter-spacing:0; } :is(:lang(ja),:lang(zh)) body { line-break:strict; } :lang(ko) body { word-break:keep-all; }
 .release-section .release-purchase { margin-top:0; } .license-options .product-cta { display:flex; align-items:center; justify-content:center; width:fit-content; margin-top:13px; text-decoration:none; }
