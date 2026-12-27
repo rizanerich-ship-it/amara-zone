@@ -35,13 +35,14 @@ E.N.K.I.R. is provider-independent and model-independent: it works with any comm
 - Linux, four packages: .deb and AppImage, for x86-64 and arm64.
   - .deb on Ubuntu 22.04/24.04 and Debian 12 (x86-64); on Ubuntu 24.04 and Debian 13 (arm64).
   - AppImage on Fedora (x86-64 and arm64) and on Arch (x86-64); it needs no installation.
+  - On ARM, tested only on virtual machines. ARM support varies by device, so try it free first.
 - The interface is available in English, Hungarian, German, French, Spanish, Italian, Portuguese, Russian, Chinese, Japanese, Korean, Turkish, and Indonesian.
 
 ## Pricing
 
 - 7-day free trial: $0; no payment and no automatic renewal.
 - Monthly: $14.99 plus local tax; cancel anytime.
-- Lifetime: $199 plus local tax.
+- Yearly: $149.99 plus local tax; renews yearly, cancel anytime. About 2 months free compared with the monthly price.
 - One license covers up to three computers, in any mix of systems; a machine can be released when the computer changes.
 
 ## Privacy
