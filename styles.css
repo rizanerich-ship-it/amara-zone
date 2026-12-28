@@ -476,3 +476,7 @@ body.products-page:not(.ninsaba-page) .product-hero:after {
 .home-page .site-footer a[href^="mailto:"]:hover, .home-page .site-footer a[href$="privacy.html"]:hover,
 .home-page .site-footer a[href^="mailto:"]:focus-visible, .home-page .site-footer a[href$="privacy.html"]:focus-visible { color:#fff; }
 @media (max-width:760px) { .home-page .site-footer { padding:35px 19px; } }
+
+/* Ninsaba-fejléc: a hosszabb (nem AI-modell) szöveg miatt a szöveg fölött/alatt nem maradt hely (Claude #8100, 2026-12-28) — csak a Ninsaba oldalra. */
+.ninsaba-page .product-hero-inner { padding-top:52px; padding-bottom:52px; }
+@media (max-width:760px) { .ninsaba-page .product-hero-inner { padding-top:36px; padding-bottom:44px; } }
