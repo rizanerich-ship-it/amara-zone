@@ -52,3 +52,7 @@ E.N.K.I.R.™ keeps room conversations in a local append-only SQLite log and doe
 ## Ninsaba
 
 - [Ninsaba](https://amara.zone/en/ninsaba.html): the second product — a free, open-source (MIT) command-line program (CLI). It is not an AI model: it connects the model of the OpenAI-compatible provider you choose to your terminal, with your own API key (the provider bills you), or a local model without a key; first release for Linux (Python 3).
+
+## Ninanna
+
+- [Ninanna](https://amara.zone/en/ninanna.html): coming soon.

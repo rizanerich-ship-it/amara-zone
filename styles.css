@@ -480,3 +480,26 @@ body.products-page:not(.ninsaba-page) .product-hero:after {
 /* Ninsaba-fejléc: a hosszabb (nem AI-modell) szöveg miatt a szöveg fölött/alatt nem maradt hely (Claude #8100, 2026-12-28) — csak a Ninsaba oldalra. */
 .ninsaba-page .product-hero-inner { padding-top:52px; padding-bottom:52px; }
 @media (max-width:760px) { .ninsaba-page .product-hero-inner { padding-top:36px; padding-bottom:44px; } }
+
+/* NINANNA (2026-12-30): saját oldal, minden szabály a .ninanna-page-re szűkítve — a ninsaba.html-hez nem nyúlunk.
+   A színek a türkiz párból: sötét háttéren #5fd9d0, világoson #0b6469, a jelvény és a link-hover #319B9E. */
+.ninanna-page .ninsaba-hero-art { background-image:url('assets/ninanna-hero-v1.webp'); }
+.ninanna-page .product-hero:after { background:linear-gradient(90deg,#0a1322 0%,rgba(10,19,34,.96) 41%,rgba(10,19,34,.72) 54%,rgba(10,19,34,.06) 78%,rgba(10,19,34,.14) 100%),linear-gradient(0deg,#0a1322 0%,transparent 35%,rgba(10,19,34,.2) 100%); }
+.ninanna-page .product-acronym-line { color:#5fd9d0; }
+.ninanna-page .product-tagline.ninanna-line { font-size:30px; line-height:1.3; text-wrap:balance; }
+.ninanna-page .section-purchase-cta.ninanna-badge { border-color:#319B9E; background:#319B9E; }
+.ninanna-page .section-purchase-cta.ninanna-badge:hover,.ninanna-page .section-purchase-cta.ninanna-badge:focus-visible { border-color:#319B9E; background:#319B9E; transform:none; }
+.ninanna-page .product-origin .eyebrow { color:#0b6469; }
+.ninanna-page .product-origin .eyebrow span { border-top-color:#0b6469; }
+.ninanna-page .product-origin-copy .ninanna-close { margin-top:26px; color:#20263a; font:600 21px/1.5 'Playfair Display',serif; }
+.ninanna-ekjel { display:inline-block; height:1.25em; width:auto; vertical-align:-.22em; }
+/* Hover #319B9E (Erich #9041) — a mobil menüben a hover-háttér lazított (.04 a .08 helyett): #319B9E a #171e2f-ön 5,00:1 (a .08-nál csak 4,45:1 lenne). */
+.ninanna-page .site-header nav a:hover, .ninanna-page .site-header nav a:focus-visible,
+.ninanna-page .site-footer a:hover, .ninanna-page .site-footer a:focus-visible { color:#319B9E; }
+.ninanna-page .mobile-menu a:hover, .ninanna-page .mobile-menu a:focus-visible { color:#319B9E; background:rgba(255,255,255,.04); }
+@media (max-width:760px) {
+  .ninanna-page .ninsaba-hero-art { background-image:url('assets/ninanna-hero-mobile-v1.webp'); background-position:center top; background-size:100% auto; opacity:1; }
+  .ninanna-page .product-hero:after { background:linear-gradient(180deg,transparent 0,transparent 76vw,#0a1322 97vw); }
+  .ninanna-page .product-hero-inner { padding-top:calc(100vw + 8px); }
+  .ninanna-page .product-tagline.ninanna-line { font-size:20px; line-height:1.35; }
+}
